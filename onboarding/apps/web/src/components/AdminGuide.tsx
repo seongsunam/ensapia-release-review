@@ -376,8 +376,8 @@ export function AdminGuide({ pageLabel }: { pageLabel: string }) {
       <button ref={launcher} type="button" className="admin-guide-launcher"
         data-positioned={position ? "true" : undefined}
         style={position ? { left: position.x, top: position.y } : undefined}
-        aria-label="에어 챗봇" aria-expanded={open} aria-controls={open ? panelId : undefined}
-        title="에어 챗봇 · 끌어서 이동"
+        aria-label="ENSAPIA 가이드" aria-expanded={open} aria-controls={open ? panelId : undefined}
+        title="ENSAPIA 가이드 · 끌어서 이동"
         {...dragHandlers}
         onClick={(event) => {
           if (event.detail && suppressLauncherClick.current) {
@@ -390,7 +390,7 @@ export function AdminGuide({ pageLabel }: { pageLabel: string }) {
         <StudioGuideRobot />
       </button>
       {open && (
-        <section className="admin-guide-panel" id={panelId} aria-label="에어 챗봇 대화"
+        <section className="admin-guide-panel" id={panelId} aria-label="ENSAPIA 가이드 대화"
           style={panelBounds}
           onKeyDown={(event) => {
             if (event.key === "Escape" && !event.nativeEvent.isComposing) {
@@ -402,7 +402,7 @@ export function AdminGuide({ pageLabel }: { pageLabel: string }) {
             <div className="admin-guide-grip" {...dragHandlers}>
               <StudioGuideRobot />
               <div>
-                <h2>에어 챗봇</h2>
+                <h2>ENSAPIA 가이드</h2>
                 <p>현재 화면 · {pageLabel}</p>
               </div>
             </div>
@@ -410,10 +410,10 @@ export function AdminGuide({ pageLabel }: { pageLabel: string }) {
               {position && <button type="button" onClick={() => setPosition(null)}>위치 초기화</button>}
               <button type="button" className="admin-guide-move" aria-label="가이드 위치 이동, 방향키 사용"
                 title="끌거나 방향키로 이동" {...dragHandlers} onKeyDown={moveWithKeys}>⠿</button>
-              <button type="button" className="admin-guide-close" aria-label="에어 챗봇 닫기" onClick={() => close()}>×</button>
+              <button type="button" className="admin-guide-close" aria-label="ENSAPIA 가이드 닫기" onClick={() => close()}>×</button>
             </div>
           </header>
-          <nav className="admin-guide-modes" aria-label="에어 챗봇 모드">
+          <nav className="admin-guide-modes" aria-label="ENSAPIA 가이드 모드">
             <button type="button" aria-pressed={mode === "chat"} onClick={() => switchMode("chat")}>질문하기</button>
             <button type="button" aria-pressed={mode === "walkthrough"} onClick={() => switchMode("walkthrough")}>사용 가이드</button>
           </nav>

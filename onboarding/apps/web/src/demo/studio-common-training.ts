@@ -55,30 +55,30 @@ export const commonTrainingCases: readonly TrainingCase[] = [
   },
   {
     "title": "이벤트 입장 구역 변경 안내",
-    "context": "가상 이벤트 EVT-24의 입장 구역이 A에서 B로 변경되었습니다. 운영자가 15:20에 확인했고 시작 시각은 아직 미정입니다.",
+    "context": "가상 이벤트 EVT-24의 입장 구역이 24번에서 30번으로 변경되었습니다. 운영자가 15:20에 확인했고 시작 시각은 아직 미정입니다.",
     "source": "changes",
     "related": "공통교육 · 변경 기록",
     "example": "“EVT-24 / 15:20 확인 / 입장 구역 B 확정 / 시작 시각 확인 중 / 공지 담당에게 공유.”",
     "step": {
       "id": "studio-common-entry",
       "prompt": "팀에 공유할 내용으로 적절한 것은 무엇인가요?",
-      "contextCard": "확정: 월드 B · 확인 중: 시작 시각",
+      "contextCard": "확정: 입장 구역 30번 · 확인 중: 시작 시각",
       "choices": [
         {
           "id": "infer-time",
-          "label": "월드 B와 예상 시작 시각을 모두 확정으로 알린다.",
+          "label": "30번 구역과 예상 시작 시각을 모두 확정으로 알린다.",
           "correct": false,
           "feedback": "확인된 항목과 예상한 항목을 구별해요."
         },
         {
           "id": "wait-until-all",
-          "label": "시작 시각이 확정될 때까지 월드 변경 정보도 기록하지 않는다.",
+          "label": "시작 시각이 확정될 때까지 구역 변경 정보도 기록하지 않는다.",
           "correct": false,
           "feedback": "확정된 변경부터 공유하고 미정 항목은 별도로 남겨요."
         },
         {
           "id": "share-confirmed",
-          "label": "이벤트와 확인 시각, 새 월드를 알리고 시작 시각은 확인 중으로 남긴다.",
+          "label": "이벤트와 확인 시각, 새 입장 구역을 알리고 시작 시각은 확인 중으로 남긴다.",
           "correct": true,
           "feedback": "운영과 문의 담당자가 같은 사실을 확인할 수 있어요."
         }
