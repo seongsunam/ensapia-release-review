@@ -6,6 +6,8 @@
   "type": "module",
   "engines": { "node": ">=20" },
   "scripts": {
+    "build": "npm --prefix onboarding ci && npm --prefix onboarding run build",
+    "build:vercel": "npm run build && node scripts/assemble-site.mjs",
     "start": "node server.js",
     "test": "node --test"
   }

@@ -89,7 +89,8 @@ export function createApp({ analyzeFn = analyze } = {}) {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const port = Number(process.env.PORT) || 4173;
-  createApp().listen(port, '127.0.0.1', () => {
+  const host = process.env.HOST || '127.0.0.1';
+  createApp().listen(port, host, () => {
     const mode = currentMode();
     console.log(`ENSAPIA 출시 점검 에이전트: http://localhost:${port}`);
     console.log(mode.kind === 'model' ? `분석 모드: 모델 (${mode.model})` : '분석 모드: 규칙 기반 데모 (모델 연결 없음)');
