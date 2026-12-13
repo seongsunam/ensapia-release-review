@@ -86,7 +86,8 @@ npm install @anthropic-ai/sdk
 - 로고: `public/brand/ensapia-logo.png`(파란 워드마크), `ensapia-logo-light.png`(흰 워드마크), `ensapia-mark.png`(파비콘)는 ENSAPIA의 실제 로고 이미지에서 만든 파일입니다. ENSAPIA의 상표이며 이 저장소의 라이선스 대상이 아닙니다.
 - 배경 사진: `public/brand/site/`의 5장(`ensapia-hero-earth`, `ensapia-seoul-office`, `ensapia-building-sign`, `ensapia-city-dusk`, `ensapia-earth-night`)은 2026-12-14에 ensapia.co.kr 공개 페이지(홈, About-us, Second-Founding)에서 내려받아 webp로 변환한 것입니다. 저작권은 ENSAPIA에 있으며, 공개 저장소에 올리거나 배포하려면 권리자의 허락이 필요합니다. 임직원 얼굴이 나온 사진과 타사 캐릭터가 들어간 서비스 대표 이미지는 가져오지 않았습니다.
 - 얼굴·아바타: 구성원 10명, 데모 입사자 5명, 대강의장 예시 참석자 6명의 얼굴 그림 21개(`public/media/member-*.svg`, `public/media/avatars/`)는 이 데모를 위해 새로 그린 SVG입니다. 실제 인물이나 ENSAPIA 서비스 캐릭터가 아닙니다.
-- 지도 그림: 가상 오피스(`hq.png`)와 대강의장(`auditorium.png`, `auditorium-iso.png`)은 기존 그림의 색만 보정했습니다. 남색 가구·패널과 청록·주황 강조색을 ENSAPIA 파란색(#3350D2 계열)으로, 베이지 벽과 바닥을 흰색에 가깝게 바꿨고 구도와 배치는 그대로입니다.
+- 지도 그림: 가상 오피스(`hq.png`)와 대강의장(`auditorium.png`, `auditorium-iso.png`)은 기존 그림의 색만 보정했습니다. 남색 가구·패널과 청록·주황 강조색을 ENSAPIA 파란색(#3350D2 계열)으로, 베이지 벽과 바닥을 흰색에 가깝게 바꿨고 구도와 배치는 그대로입니다. 가상 오피스 가운데 전시대에 있던 흉상 세 개는 지우고 그 자리에 ENSAPIA 로고를 넣었습니다.
+- 공통교육 영상: `public/media/studio-onboarding-lesson.mp4`(48초, 소리 없음)와 포스터·자막은 `src/demo/studio-onboarding-lesson.json`의 여섯 장면 문구로 다시 만들었습니다. 배경은 환영 영상과 같은 재료입니다.
 - 안내 로봇: `public/media/guide-robot.svg`는 이 데모를 위해 새로 그린 그림이며 ENSAPIA 서비스 캐릭터가 아닙니다. 화면 구석의 Guide 버튼과 관리자 가이드에 쓰입니다.
 - 환영 영상: `public/media/welcome-ensapia.webm`(18초, 960×540, 소리 없음)은 ENSAPIA 로고와 파란색, 홈페이지 지구 사진, 위 지도 그림으로 새로 만든 슬라이드 영상입니다. 문구는 공개 자료의 미션·비전과 이 데모의 가상 온보딩 일정이며, 영상 안에 "온보딩 데모 영상 · 가상 시나리오"라고 표시했습니다.
 - 웰컴 키트 사진: `public/brand/ensapia-welcome-kit.webp`는 기존 키트 사진을 보정한 것입니다. 상자와 끈을 파란색으로 바꾸고 노트·사원증 카드·환영 카드에 ENSAPIA 로고를 합성했습니다. 실제 ENSAPIA 웰컴 키트를 찍은 사진이 아닙니다.
