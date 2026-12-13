@@ -4,7 +4,11 @@ const HOLD = 'HOLD';
 const STATUS = { review: '검토 대기', needs_info: '보완 요청됨', approved: '승인 완료' };
 
 let state = null;
-let selectedId = null;
+const reportParam = new URLSearchParams(location.search).get('report');
+const linkedReportId = /^RPT-\d+$/.test(reportParam ?? '') ? reportParam : null;
+const practicePath = new URLSearchParams(location.search).get('from') === 'onboarding'
+  ? '/onboarding/employee/ojt' : '/journey/candidate#ojt';
+let selectedId = linkedReportId;
 let viewVersion = null; // null이면 최신 버전
 let draft = null;       // 보고자 입력값 { title, fields }
 let busy = false;
@@ -48,6 +52,10 @@ const HINTS = {
 };
 
 function renderReporter() {
+  if (linkedReportId) {
+    $('reporter').innerHTML = '<div class="notice info"><strong>온보딩 실습에서 제출한 보고서</strong><a href="' + practicePath + '">입사자 실습 화면에서 보완 내용을 확인하세요.</a></div>';
+    return;
+  }
   const target = pending();
   if (!draft) draft = emptyDraft();
   const approved = state.reports.find((r) => r.status === 'approved');

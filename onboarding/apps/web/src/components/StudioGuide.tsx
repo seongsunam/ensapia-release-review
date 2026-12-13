@@ -1,0 +1,774 @@
+import { useEffect, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import {
+  isHireAssigned,
+  summarizePreboardingDocs,
+  summarizeProgress,
+  zoneLabel,
+} from "../demo/helpers";
+import { useDemo } from "../demo/store";
+import { useOnboardingPlan } from "../demo/useOnboardingPlan";
+import { GuideCharacter, type GuideMood } from "./GuideCharacter";
+import { useGuide } from "./GuideContext";
+
+interface QuickFaq {
+  question: string;
+  answer: string;
+}
+
+export function StudioGuide() {
+  const { state, activeHire, setPreboardingStep } = useDemo();
+  const {
+    minimized,
+    expanded,
+    setMinimized,
+    setExpanded,
+    celebrationTrigger,
+    spaceBridge,
+    learningBridge,
+    journeyBridge,
+    auditoriumBridge,
+  } = useGuide();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [selectedFaq, setSelectedFaq] = useState<QuickFaq | null>(null);
+  const [recentCelebrate, setRecentCelebrate] = useState(false);
+
+  useEffect(() => {
+    if (celebrationTrigger === 0) return;
+    setRecentCelebrate(true);
+    const timer = window.setTimeout(() => setRecentCelebrate(false), 4500);
+    return () => window.clearTimeout(timer);
+  }, [celebrationTrigger]);
+
+  useEffect(() => {
+    setSelectedFaq(null);
+  }, [location.pathname, activeHire.preboardingStep]);
+
+  const firstName =
+    activeHire.name.length >= 2 ? activeHire.name.slice(1) : activeHire.name;
+  const assigned = isHireAssigned(activeHire);
+  const prog = summarizeProgress(activeHire);
+  const { next, requiredTotal } = useOnboardingPlan(state, activeHire);
+  const nextAct = next
+    ? activeHire.assignedActivities.find((activity) => activity.id === next.activityId)
+    : null;
+  const docSummary = summarizePreboardingDocs(state, activeHire.id);
+  const hireDocs = state.documents.filter((d) => d.hireId === activeHire.id);
+  const scanFailedDoc = hireDocs.find((d) => d.reviewStatus === "scan_failed");
+  const revisionDoc = hireDocs.find(
+    (d) => d.reviewStatus === "changes_requested",
+  );
+  const myDepartmentObj = state.preboardingConfig.departments.find((d) =>
+    d.teams.some((t) => t.name === activeHire.department),
+  );
+
+  const path = location.pathname;
+  const isAuditorium = path.startsWith("/employee/space/auditorium");
+  const isSpace = path.startsWith("/employee/space") && !isAuditorium;
+  const isLearning = path.startsWith("/employee/learn");
+  const isJourney = path.startsWith("/employee/journey");
+  const isProfile = path.startsWith("/employee/profile");
+  const isConnect = path.startsWith("/employee/connect");
+  const isResources = path.startsWith("/employee/resources");
+  const isPreboarding =
+    path.startsWith("/employee/preboarding") ||
+    (path === "/employee" && activeHire.onboardingPhase === "preboarding");
+
+  // EMP-007 / EMP-008: When an in-office or in-auditorium mission popup is open,
+  // the popup embeds the single unified Studio Guide companion inside itself —
+  // hide the external floating dock so Guide is NEVER duplicated.
+  if (learningBridge?.inModal) {
+    return null;
+  }
+
+  let mood: GuideMood = "idle";
+  let greetingLine: string;
+  let promptLine: string;
+  let detailTitle: string;
+  let detailBody: string;
+  let ctaLabel: string | null = null;
+  let ctaAction: (() => void) | null = null;
+  let secondaryLabel: string | null = null;
+  let secondaryAction: (() => void) | null = null;
+  let faqs: QuickFaq[];
+
+  if (
+    recentCelebrate ||
+    (isLearning && learningBridge?.completed) ||
+    (isAuditorium && auditoriumBridge?.phase === "completed")
+  ) {
+    mood = "celebrating";
+  } else if (
+    (isSpace && spaceBridge?.isGuided) ||
+    (isAuditorium && auditoriumBridge?.phase === "moving")
+  ) {
+    mood = "moving";
+  } else if (
+    nextAct ||
+    scanFailedDoc ||
+    !activeHire.offerAccepted ||
+    isPreboarding ||
+    isJourney ||
+    isSpace ||
+    isAuditorium
+  ) {
+    mood = "guiding";
+  }
+
+  if (isAuditorium && auditoriumBridge) {
+    const ab = auditoriumBridge;
+    if (ab.phase === "entry") {
+      const displayProgram = ab.programTitle.startsWith(state.companyName)
+        ? ab.programTitle
+        : `${state.companyName} ${ab.programTitle}`;
+      greetingLine = `${firstName}님, ${displayProgram}에 오신 것을 환영해요.`;
+      promptLine = `${firstName}님의 좌석은 ${ab.seatId}이에요. 함께 자리로 이동해 볼까요?`;
+      detailTitle = `가상 대강의장 입장 · 좌석 ${ab.seatId}`;
+      detailBody = `오늘은 ${ab.programTitle}이 진행돼요. 지도에서 강조된 ${ab.seatId} 좌석을 누르거나 아래 버튼을 눌러 중앙 통로를 따라 자리로 이동해 보세요.`;
+      if (ab.onWalkWithGuide) {
+        ctaLabel = `${ab.seatId} 자리로 이동하기 →`;
+        ctaAction = () => {
+          setExpanded(false);
+          ab.onWalkWithGuide?.();
+        };
+      }
+    } else if (ab.phase === "moving") {
+      mood = "moving";
+      greetingLine = `${firstName}님의 자리(${ab.seatId})를 찾아 통로를 따라 이동하고 있어요.`;
+      promptLine = "잠시만 기다려 주세요. 도착하면 착석할 수 있어요.";
+      detailTitle = "지정 좌석으로 이동 중";
+      detailBody =
+        "중앙 통로를 따라 지정된 좌석으로 이동하고 있어요. 도착 후 직접 착석 버튼을 누르면 1인칭 강의 시점으로 전환돼요.";
+    } else if (ab.phase === "arrived") {
+      greetingLine = `지정 좌석 ${ab.seatId}에 도착했어요!`;
+      promptLine =
+        "착석하면 앞쪽 대형 스크린에서 환영식과 공통교육이 시작돼요.";
+      detailTitle = `${ab.seatId} 좌석 도착 완료`;
+      detailBody =
+        "자리에 착석하기를 누르면 1인칭 강의 참여 시점으로 전환됩니다. 도착이나 착석만으로 교육이 완료 처리되지는 않아요.";
+      if (ab.onSitDown) {
+        ctaLabel = `${ab.seatId} 자리에 착석하기 →`;
+        ctaAction = () => {
+          setExpanded(false);
+          ab.onSitDown?.();
+        };
+      }
+    } else if (ab.phase === "completed") {
+      mood = "celebrating";
+      greetingLine = "공통교육을 마쳤어요!";
+      promptLine = ab.nextTitle
+        ? `다음은 ‘${ab.nextTitle}’이에요.`
+        : "여정 지도에서 남은 항목과 이수 기록을 확인할 수 있어요.";
+      detailTitle = "대강의장 공통교육 수료";
+      detailBody = "이수 기록이 온보딩 여정에 반영되었어요.";
+      ctaLabel = ab.nextTitle ? "다음 활동 열기 →" : "여정 지도 보기 →";
+      ctaAction = () => {
+        setExpanded(false);
+        ab.onContinue();
+      };
+    } else if (ab.phase === "practice") {
+      greetingLine =
+        "방금 배운 ENSAPIA 협업 방식을 실제 업무 상황에 적용해 볼까요?";
+      promptLine = `${ab.sessionCode} · ${ab.sessionTitle} 실무 판단 활동을 진행해 보세요.`;
+      detailTitle = `${ab.sessionCode} 실무 판단 안내`;
+      detailBody = ab.sessionGuideMessage;
+      if (ab.onOpenPractice) {
+        ctaLabel = "실무 판단 미션 열기 →";
+        ctaAction = () => {
+          setExpanded(false);
+          ab.onOpenPractice?.();
+        };
+      }
+    } else {
+      greetingLine = ab.sessionGuideMessage;
+      promptLine = `${ab.sessionCode} · ${ab.sessionTitle} 진행 중이에요. 스크린 아래 진행 바나 ← → 키로 세션을 넘길 수 있어요.`;
+      detailTitle = `${ab.programTitle} (${ab.sessionCode})`;
+      detailBody =
+        "진행 바의 번호를 누르면 원하는 세션으로 바로 이동하고, 영상 자막이나 전체 요약은 ‘자료’에서 확인하실 수 있어요.";
+    }
+    faqs = [
+      {
+        question: "좌석에 착석하면 자동으로 수료되나요?",
+        answer:
+          "아니요. 착석 후 대형 스크린의 세션을 확인하고 SESSION 04 실무 판단 활동과 SESSION 06 수료 확인을 마쳐야 완료 기록이 반영돼요.",
+      },
+      {
+        question: "중간에 나가도 이어서 들을 수 있나요?",
+        answer:
+          "네! 현재 진행 중인 세션과 실무 판단 상태가 자동 저장되어 다시 입장하면 이어서 진행할 수 있어요.",
+      },
+    ];
+  } else if (isSpace) {
+    if (spaceBridge?.isGuided) {
+      greetingLine = `‘${spaceBridge.recommendedRoomLabel ?? "목표 공간"}’으로 함께 이동하고 있어요.`;
+      promptLine = "언제든 동행을 멈추고 자유롭게 둘러보실 수 있어요.";
+      detailTitle = "가상 오피스 동행 중";
+      detailBody =
+        "열린 복도 경로를 따라 함께 이동하고 있어요. 도착 후 공간 미션을 시작할지 직접 선택하시면 됩니다.";
+      secondaryLabel = "동행 중단하기";
+      secondaryAction = spaceBridge.onStopGuide;
+    } else if (recentCelebrate) {
+      mood = "celebrating";
+      greetingLine = `방금 미션을 멋지게 완료했어요! 필수 진행률 ${prog.completedRequired}/${prog.requiredCount} (${prog.percent}%) 달성!`;
+      promptLine = nextAct
+        ? `다음 추천 활동 ‘${nextAct.title}’이 있는 ‘${spaceBridge?.recommendedRoomLabel ?? zoneLabel(nextAct.zoneId)}’로 안내해 드릴까요?`
+        : "여정 지도에서 남은 일정과 이수 기록을 확인할 수 있어요.";
+      detailTitle = "가상 오피스 미션 완료 축하";
+      detailBody =
+        "방금 완료한 미션 기록이 여정 지도와 담당자 현황에 즉시 반영되었어요.";
+      if (
+        nextAct &&
+        spaceBridge?.canRequestGuide &&
+        spaceBridge.onRequestConsent
+      ) {
+        ctaLabel = "다음 미션 공간 동행 요청";
+        ctaAction = () => {
+          setExpanded(false);
+          spaceBridge.onRequestConsent?.();
+        };
+      }
+    } else if (spaceBridge?.isFirstVisit && spaceBridge.canRequestGuide) {
+      greetingLine = `${firstName}님, ${state.companyName} 가상 오피스에 오신 걸 환영해요!`;
+      promptLine = `지금 진행할 ‘${spaceBridge.recommendedMissionTitle ?? "첫 활동"}’이 있는 ‘${spaceBridge.recommendedRoomLabel}’로 안내해 드릴까요?`;
+      detailTitle = "가상 오피스 첫 입장 안내";
+      detailBody =
+        "마우스 드래그로 오피스를 둘러보고 휠로 확대·축소할 수 있어요. 공간 핀을 누르면 동료와 미션을 바로 확인할 수 있어요.";
+      ctaLabel = "Guide 동행 요청";
+      ctaAction = () => {
+        setExpanded(false);
+        spaceBridge.onRequestConsent?.();
+      };
+    } else if (spaceBridge?.canRequestGuide && spaceBridge.onRequestConsent) {
+      greetingLine = `현재 ‘${spaceBridge.currentRoomLabel ?? "중앙 복도"}’에 계세요.`;
+      promptLine = `다음 활동이 있는 ‘${spaceBridge.recommendedRoomLabel}’로 함께 이동할까요?`;
+      detailTitle = "다음 오피스 공간 추천";
+      detailBody = `‘${spaceBridge.recommendedMissionTitle ?? "다음 활동"}’이 준비되어 있어요. 동행 요청을 누르면 이동 전 동의를 확인한 뒤 안내해 드릴게요.`;
+      ctaLabel = "Guide 동행 요청";
+      ctaAction = () => {
+        setExpanded(false);
+        spaceBridge.onRequestConsent?.();
+      };
+    } else if (!nextAct && assigned && prog.completedAllRequired) {
+      mood = "celebrating";
+      greetingLine = "필수 온보딩을 모두 마쳤어요!";
+      promptLine = "이제 각 공간과 동료를 자유롭게 둘러보세요.";
+      detailTitle = "가상 회사 탐험 완료";
+      detailBody =
+        "필수 교육 이수 기록은 여정 지도에서 확인할 수 있어요.";
+    } else {
+      greetingLine = `${state.companyName} 2.5D 가상 오피스를 자유롭게 둘러보세요.`;
+      promptLine = "공간 핀이나 동료를 클릭하면 상세 정보와 미션이 열려요.";
+      detailTitle = "2.5D 가상 오피스 조작 안내";
+      detailBody =
+        "드래그로 화면 이동, 휠로 확대·축소가 가능하며 상단 버튼으로 전체 보기나 내 위치로 바로 돌아올 수 있어요.";
+    }
+    faqs = [
+      {
+        question: "가상 오피스에서 완료해도 진도가 같나요?",
+        answer:
+          "네! 가상 오피스와 온보딩 여정 지도는 같은 학습 기록을 공유하므로 어느 쪽에서 완료해도 즉시 반영돼요.",
+      },
+      {
+        question: "Guide 동행은 언제든 멈출 수 있나요?",
+        answer:
+          "동행 전 반드시 동의를 확인하며, 이동 중에도 ‘동행 중단하기’로 즉시 자유 탐험으로 전환할 수 있어요.",
+      },
+    ];
+  } else if (isLearning && learningBridge) {
+    if (learningBridge.completed) {
+      mood = "celebrating";
+      greetingLine = `‘${learningBridge.activityTitle}’ 완료를 축하드려요!`;
+      promptLine = nextAct
+        ? `다음 추천 활동인 ‘${nextAct.title}’로 이어가 볼까요?`
+        : "여정 지도에서 남은 일정과 이수 기록을 확인해 보세요.";
+      detailTitle = "학습 완료 축하드려요";
+      detailBody = next
+        ? `이수 기록을 저장했어요. 다음은 ‘${next.title}’이에요.`
+        : "이수 기록을 저장했어요.";
+      if (next) {
+        ctaLabel = "다음 활동 이어서 하기 →";
+        ctaAction = () => {
+          setExpanded(false);
+          navigate(next.to);
+        };
+      } else {
+        ctaLabel = "온보딩 여정 지도로 이동 →";
+        ctaAction = () => {
+          setExpanded(false);
+          navigate("/employee/journey");
+        };
+      }
+    } else {
+      mood = "guiding";
+      const kindHint =
+        learningBridge.contentKind === "A"
+          ? "핵심 원칙을 읽고 실무에 적용할 기준을 확인해 보세요."
+          : learningBridge.contentKind === "B"
+            ? "팀 전체가 최신 변경 사항과 의사결정 근거를 놓치지 않는 방법을 고르시면 좋아요."
+            : learningBridge.stepIndex === 0
+              ? "추측으로 바로 시작하지 말고 목적·대상·산출물·기한 4가지를 먼저 확인해 보세요."
+              : "요청자가 알려준 조건을 그대로 정리해 합의 회신을 남기면 실수를 막을 수 있어요.";
+      greetingLine = `‘${learningBridge.activityTitle}’ (${learningBridge.stepIndex + 1}/${learningBridge.totalSteps}단계) 진행 중이에요.`;
+      promptLine = kindHint;
+      detailTitle = `${learningBridge.activityTitle} 실무 힌트`;
+      detailBody = kindHint;
+    }
+    faqs = [
+      {
+        question: "중간에 페이지를 닫아도 진행 단계가 남나요?",
+        answer:
+          "네, 중간 단계를 통과하면 진행 상태가 자동 저장되어 새로고침해도 이어서 진행할 수 있어요.",
+      },
+      {
+        question: "오답을 선택하면 불이익이 있나요?",
+        answer:
+          "전혀 없습니다. 왜 다른 선택이 더 안전한지 피드백을 확인하고 다시 선택하며 실무 감각을 익히는 과정이에요.",
+      },
+    ];
+  } else if (isPreboarding) {
+    const step = activeHire.preboardingStep;
+    if (step === 0) {
+      greetingLine = `안녕하세요, ${activeHire.name}님. 새로운 ENSAPIA 동료가 되신 것을 축하합니다.`;
+      promptLine = "입사 준비부터 첫 여정까지 함께 안내해 드릴게요.";
+      detailTitle = "1단계 · 합격 및 환영";
+      detailBody =
+        "ENSAPIA의 ENSAPIA 환영 영상을 살펴보거나 바로 입사 제안 확인으로 이동할 수 있습니다.";
+      ctaLabel = "입사 준비 시작하기 →";
+      ctaAction = () => {
+        setExpanded(false);
+        setPreboardingStep(activeHire.id, 1);
+      };
+    } else if (step === 1) {
+      greetingLine = activeHire.offerAccepted
+        ? `입사 제안 확인을 마쳤어요, ${activeHire.name}님.`
+        : "소속팀과 담당 업무, 입사 조건을 확인해 주세요.";
+      promptLine = activeHire.offerAccepted
+        ? "이제 ENSAPIA의 가치와 함께 일할 조직을 만나보세요."
+        : "궁금한 내용은 담당자의 안내를 통해 확인할 수 있습니다.";
+      detailTitle = "2단계 · 입사 제안 확인";
+      detailBody = activeHire.offerAccepted
+        ? "입사 제안 확인이 저장되었습니다. 다음 단계에서 ENSAPIA의 조직과 소속팀을 살펴보세요."
+        : "이곳의 서명은 입사 제안을 수락한다는 확인 절차이며, 근로계약서·연봉계약서는 첫 출근 오전 공통 온보딩 시간에 인사팀 안내와 함께 직접 작성·서명합니다.";
+      if (activeHire.offerAccepted) {
+        ctaLabel = "회사 · 소속팀 보기 →";
+        ctaAction = () => {
+          setExpanded(false);
+          setPreboardingStep(activeHire.id, 2);
+        };
+      }
+    } else if (step === 2) {
+      greetingLine = "ENSAPIA가 추구하는 가치와 함께 일하게 될 조직을 만나보세요.";
+      promptLine = myDepartmentObj
+        ? `${myDepartmentObj.name} · ${activeHire.department}의 역할과 협업 조직을 확인해 보세요.`
+        : `${activeHire.department}의 역할과 주요 협업 조직을 확인해 보세요.`;
+      detailTitle = "3단계 · 회사 및 소속팀";
+      detailBody =
+        "아바타 서비스 사업 모델, 핵심가치와 Work Code 15, 기능별 조직 안내, 업무 도구를 한눈에 살펴볼 수 있습니다.";
+      ctaLabel = "입사 서류 준비로 이동 →";
+      ctaAction = () => {
+        setExpanded(false);
+        setPreboardingStep(activeHire.id, 3);
+      };
+    } else if (step === 3) {
+      if (scanFailedDoc) {
+        greetingLine = `‘${scanFailedDoc.title}’ 파일을 확인할 수 없었습니다.`;
+        promptLine = "다른 확인 서식을 선택해 다시 제출해 주세요.";
+        detailTitle = "재제출 필요 서류";
+        detailBody =
+          "열 수 없는 파일은 확인이 어렵습니다. 준비된 서식을 선택해 다시 제출해 주세요.";
+      } else if (revisionDoc) {
+        greetingLine = `‘${revisionDoc.title}’에 보완 요청이 도착했어요.`;
+        promptLine = `사유: “${revisionDoc.revisionReason ?? "보완 내용을 확인해 주세요."}”`;
+        detailTitle = "서류 보완 요청 확인";
+        detailBody =
+          "보완 요청을 받은 항목은 안내 내용을 확인한 후 다시 제출할 수 있습니다.";
+      } else {
+        greetingLine = `기본 서류 ${docSummary.coreSubmitted}/${docSummary.coreTotal}건 접수 상태입니다.`;
+        promptLine =
+          "아직 처리해야 하는 서류가 있는지 확인해 주세요. 보완 요청 항목은 안내를 확인한 뒤 다시 제출할 수 있습니다.";
+        detailTitle = "4단계 · 입사 서류";
+        detailBody =
+          "개인정보가 포함된 실제 서류는 제출하지 말아 주세요. 제출 상태와 검수 결과는 이 화면에서 확인할 수 있습니다.";
+      }
+      ctaLabel = "첫 출근 안내 보기 →";
+      ctaAction = () => {
+        setExpanded(false);
+        setPreboardingStep(activeHire.id, 4);
+      };
+    } else if (step === 4) {
+      greetingLine = "첫 출근 장소와 일정을 미리 확인해 주세요.";
+      promptLine = "소속팀과 처음 만나게 될 준비를 함께해 볼까요?";
+      detailTitle = "5단계 · 첫 출근 안내";
+      detailBody = `${state.preboardingConfig.firstDayTime} · ${state.preboardingConfig.firstDayLocation} 위치와 첫날 예정 일정을 미리 확인할 수 있습니다.`;
+      ctaLabel = "환영 선물 확인하기 →";
+      ctaAction = () => {
+        setExpanded(false);
+        setPreboardingStep(activeHire.id, 5);
+      };
+    } else {
+      mood = activeHire.preboardingFinished ? "celebrating" : "guiding";
+      greetingLine = activeHire.preboardingFinished
+        ? "이제 ENSAPIA에서의 온보딩 여정을 시작합니다."
+        : "새로운 시작을 기념하는 웰컴 키트를 확인해 보세요.";
+      promptLine =
+        "남은 입사 준비사항은 언제든 다시 확인할 수 있어요.";
+      detailTitle = "6단계 · 환영 선물 및 온보딩 전환";
+      detailBody =
+        "웰컴 키트 수령 방법을 선택하고 온보딩 여정으로 이어가 보세요.";
+    }
+    faqs = [
+      {
+        question: "근로계약서·연봉계약서와 입사 제안 확인은 다른가요?",
+        answer:
+          "네. 입사 제안 확인은 합류 의사 확인이며, 근로계약서·연봉계약서는 첫 출근 오전 약 3시간 공통 온보딩 중 인사팀 안내에 따라 직접 작성·서명합니다.",
+      },
+      {
+        question: "완료한 단계를 나중에 다시 볼 수 있나요?",
+        answer:
+          "물론이에요! 상단 단계 레일이나 메뉴의 ‘입사 전 안내’에서 언제든 다시 열람할 수 있어요.",
+      },
+    ];
+  } else if (isJourney) {
+    if (!assigned) {
+      greetingLine =
+        "담당자가 맞춤 온보딩 여정을 배정하면 지도에 단계가 열려요.";
+      promptLine = "그동안 입사 전 안내와 조직도를 먼저 살펴보실 수 있어요.";
+      detailTitle = "여정 배정 대기";
+      detailBody =
+        "인사 담당자가 온보딩 여정을 배정하면 첫날부터 첫 달까지의 활동 경로가 자동으로 표시됩니다.";
+    } else if (journeyBridge?.nextPath) {
+      const { nextPath, nextTitle, nextLabel } = journeyBridge;
+      greetingLine = `‘${nextTitle}’부터 진행해 볼까요?`;
+      promptLine = "여정 경로 지도에서 각 구간을 눌러 단계별 활동을 확인할 수 있어요.";
+      detailTitle = "다음 온보딩 활동";
+      detailBody = `여정 화면에서도 ‘${nextTitle}’을 바로 열 수 있어요.`;
+      if (nextLabel) ctaLabel = `${nextLabel} →`;
+      ctaAction = () => {
+        setExpanded(false);
+        navigate(nextPath);
+      };
+    } else if (journeyBridge?.pendingPrep) {
+      greetingLine = "남은 입사 준비 항목을 확인해 주세요.";
+      promptLine = "입사 전 안내에서 진행 중이던 단계부터 이어갈 수 있어요.";
+      detailTitle = "입사 준비";
+      detailBody = "입사 전 안내에서 서류 제출과 첫 출근 안내를 확인할 수 있어요.";
+      ctaLabel = "입사 전 안내 보기 →";
+      ctaAction = () => {
+        setExpanded(false);
+        navigate("/employee/preboarding");
+      };
+    } else if (journeyBridge?.allRequiredDone) {
+      mood = "celebrating";
+      greetingLine = "필수 온보딩을 모두 마쳤어요!";
+      promptLine = "여정 경로 지도에서 완료된 구간을 눌러 지난 교육을 다시 열 수 있어요.";
+      detailTitle = "온보딩 완료";
+      detailBody = "여정 지도에서 지난 활동을 다시 열어 복습할 수 있어요.";
+    } else if (requiredTotal === 0) {
+      greetingLine = "배정된 필수 교육이 없어요.";
+      promptLine = "필수 교육이 배정되면 여정에서 확인할 수 있어요.";
+      detailTitle = "필수 교육 안내";
+      detailBody = promptLine;
+    } else {
+      greetingLine = "담당자의 일정 확인을 기다리고 있어요.";
+      promptLine = "남은 일정이 궁금하면 단계별 활동을 확인해 보세요.";
+      detailTitle = "온보딩 진행 상태";
+      detailBody = "담당자가 참석이나 제출을 확인하면 여정에 반영돼요.";
+    }
+    faqs = [
+      {
+        question: "서울 오피스를 방문하면 이수되나요?",
+        answer: "공간 방문은 탐색 기록으로 남아요. 교육 이수는 활동별 완료 조건을 충족해야 기록됩니다.",
+      },
+    ];
+    if (!secondaryLabel) {
+      secondaryLabel = "담당자 1:1 문의";
+      secondaryAction = () => {
+        setExpanded(false);
+        navigate("/employee/connect?tab=messages");
+      };
+    }
+  } else if (isProfile) {
+    greetingLine = `지금까지 필수 온보딩 ${prog.percent}%를 달성했어요!`;
+    promptLine = `학습 ${prog.completedTotal}건 이수 · 가상 오피스 ${activeHire.discoveredSpaces.length}곳 탐험 중이에요.`;
+    detailTitle = `${activeHire.name}님의 온보딩 기록`;
+    detailBody = `학습 이수와 공간 탐험 기록이 한곳에 정리되어 있어요.`;
+    if (nextAct) {
+      ctaLabel = "남은 활동 이어서 하기 →";
+      ctaAction = () => {
+        setExpanded(false);
+        navigate(`/employee/learn/${nextAct.id}?channel=journey`);
+      };
+    }
+    faqs = [
+      {
+        question: "이수 기록은 인사 평가에 쓰이나요?",
+        answer:
+          "아니요. 신규 입사자의 원활한 적응을 지원하기 위한 안내 지표로만 활용됩니다.",
+      },
+    ];
+  } else if (isConnect) {
+    greetingLine = "소속팀 동료·선임과 언제든 편하게 소통해 보세요.";
+    promptLine = "내 자기소개, 팀 환영 메시지, 1:1 개인 메시지를 한곳에서 확인할 수 있어요.";
+    detailTitle = "입사 후 소통 · 문의 안내";
+    detailBody = "궁금한 업무 기준이나 도구 권한 문의는 지정된 담당 선임·온보딩 멘토·인사팀에게 1:1 메시지로 바로 보낼 수 있어요.";
+    ctaLabel = "입사자 자료실 보기 →";
+    ctaAction = () => {
+      setExpanded(false);
+      navigate("/employee/resources");
+    };
+    faqs = [
+      {
+        question: "보낸 1:1 메시지는 누가 볼 수 있나요?",
+        answer: "나와 메시지를 받은 지정 담당자 두 사람만 볼 수 있어요.",
+      },
+    ];
+  } else if (isResources) {
+    greetingLine = "필요한 사내 가이드와 업무 도구 안내를 찾아보세요.";
+    promptLine = "워크북, 핸드북, 업무 도구별 이용 안내와 담당자 문의를 한곳에 모았어요.";
+    detailTitle = "입사자 자료실 안내";
+    detailBody = "자주 보는 문서는 북마크해 두고, 업무 도구 권한이나 설정이 막히면 담당자에게 바로 1:1 문의를 보낼 수 있어요.";
+    ctaLabel = "담당자에게 1:1 문의 →";
+    ctaAction = () => {
+      setExpanded(false);
+      navigate("/employee/connect?tab=messages");
+    };
+    faqs = [
+      {
+        question: "작성하던 워크북 내용은 저장되나요?",
+        answer: "네. 브라우저에 자동 저장되며, 자료실의 ‘북마크 · 작성 중인 워크북만’ 필터로 바로 이어서 열 수 있어요.",
+      },
+    ];
+  } else {
+    if (nextAct) {
+      greetingLine = `반가워요, ${firstName}님! 오늘의 추천 활동은 ‘${nextAct.title}’이에요.`;
+      promptLine = `필수 온보딩 ${prog.completedRequired}/${prog.requiredCount} (${prog.percent}%) 진행 중이에요.`;
+      detailTitle = `${activeHire.name}님을 위한 다음 추천`;
+      detailBody =
+        "온보딩 여정 지도에서 전체 흐름을 보거나 2.5D 가상 오피스에 바로 입장해 활동을 이어갈 수 있어요.";
+      ctaLabel = "추천 활동 바로 시작 →";
+      ctaAction = () => {
+        setExpanded(false);
+        navigate(`/employee/learn/${nextAct.id}?channel=journey`);
+      };
+      if (activeHire.spaceEnabled) {
+        secondaryLabel = "가상 오피스 입장";
+        secondaryAction = () => {
+          setExpanded(false);
+          navigate("/employee/space");
+        };
+      }
+    } else {
+      mood = "celebrating";
+      greetingLine = "모든 온보딩 미션을 완주했어요! 멋져요!";
+      promptLine =
+        "필요한 내용은 언제든 여정 지도나 가상 오피스에서 복습하세요.";
+      detailTitle = "온보딩 완료";
+      detailBody = `${state.companyName}의 주요 업무 기준과 실무 미션을 모두 익히셨습니다.`;
+    }
+    faqs = [
+      {
+        question: "입사 전 안내 내용을 다시 볼 수 있나요?",
+        answer:
+          "상단 메뉴의 ‘입사 전 안내’에서 회사·조직도, 팀원 프로필, 첫 출근 일정을 언제든 다시 확인할 수 있어요.",
+      },
+      {
+        question: "가상 오피스 탐험은 필수인가요?",
+        answer:
+          "선택해서 즐길 수 있는 공간이에요. 온보딩 여정 지도에서도 동일한 교육을 모두 완료할 수 있어요.",
+      },
+    ];
+  }
+
+  if (minimized) {
+    return (
+      <div
+        className={`guide-dock guide-dock-minimized ${isAuditorium ? "guide-dock-on-auditorium" : ""}`}
+        aria-label="Studio Guide"
+      >
+        <button
+          type="button"
+          className="guide-fab guide-fab-v31"
+          onClick={() => {
+            setMinimized(false);
+            setExpanded(false);
+          }}
+          aria-label="Studio Guide 다시 열기"
+          title="Studio Guide 다시 열기"
+        >
+          <GuideCharacter mood={mood} size={64} />
+          <span className="guide-fab-label">Guide</span>
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <aside
+      className={`guide-dock guide-dock-v31 ${
+        expanded ? "guide-dock-expanded" : "guide-dock-companion"
+      } ${isJourney ? "guide-dock-on-journey" : ""} ${
+        isSpace || isAuditorium ? "guide-dock-on-space" : ""
+      } ${isAuditorium ? "guide-dock-on-auditorium" : ""}`}
+      aria-label="Studio Guide 상시 동행 도우미"
+    >
+      {expanded ? (
+        <div className="guide-panel guide-panel-v31">
+          <div className="guide-panel-header">
+            <div className="guide-panel-identity">
+              <GuideCharacter mood={mood} size={68} />
+              <div>
+                <strong>Studio Guide</strong>
+                <span className="guide-subtitle">상시 동행 온보딩 아바타</span>
+              </div>
+            </div>
+            <div className="guide-panel-controls">
+              <button
+                type="button"
+                className="guide-icon-btn"
+                onClick={() => setExpanded(false)}
+                aria-label="기본 말풍선 보기로 접기"
+                title="말풍선 보기"
+              >
+                −
+              </button>
+              <button
+                type="button"
+                className="guide-icon-btn"
+                onClick={() => {
+                  setExpanded(false);
+                  setMinimized(true);
+                }}
+                aria-label="가이드 최소화"
+                title="최소화"
+              >
+                ×
+              </button>
+            </div>
+          </div>
+
+          <div className="guide-panel-body">
+            <p className="guide-detail-title">{detailTitle}</p>
+            <p className="guide-detail-copy">{detailBody}</p>
+
+            {(ctaLabel || secondaryLabel) && (
+              <div className="guide-panel-actions">
+                {ctaLabel && ctaAction && (
+                  <button
+                    type="button"
+                    className="btn btn-primary btn-sm"
+                    onClick={ctaAction}
+                  >
+                    {ctaLabel}
+                  </button>
+                )}
+                {secondaryLabel && secondaryAction && (
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    onClick={secondaryAction}
+                  >
+                    {secondaryLabel}
+                  </button>
+                )}
+              </div>
+            )}
+
+            {faqs.length > 0 && (
+              <div className="guide-faq-box">
+                <span className="guide-faq-label">자주 묻는 질문</span>
+                <div className="guide-faq-chips">
+                  {faqs.map((faq) => (
+                    <button
+                      key={faq.question}
+                      type="button"
+                      className={`guide-faq-chip ${
+                        selectedFaq?.question === faq.question
+                          ? "guide-faq-chip-active"
+                          : ""
+                      }`}
+                      onClick={() => setSelectedFaq(faq)}
+                    >
+                      {faq.question}
+                    </button>
+                  ))}
+                </div>
+                {selectedFaq && (
+                  <div className="guide-faq-answer" role="status">
+                    {selectedFaq.answer}
+                  </div>
+                )}
+              </div>
+            )}
+
+            <p className="guide-footnote">
+              현재 화면의 진행 상태에 맞춘 안내예요. 동의 없이 화면을 이동하지
+              않아요.
+            </p>
+          </div>
+        </div>
+      ) : (
+        <div className="guide-companion-shell" role="status" aria-live="polite">
+          <div className="guide-speech-bubble">
+            <div className="guide-bubble-head">
+              <strong className="guide-bubble-name">Studio Guide</strong>
+              <div className="guide-bubble-tools">
+                <button
+                  type="button"
+                  className="guide-text-btn"
+                  onClick={() => setExpanded(true)}
+                  aria-label="Studio Guide 더 물어보기"
+                >
+                  더 보기
+                </button>
+                <button
+                  type="button"
+                  className="guide-icon-btn guide-icon-btn-sm"
+                  onClick={() => setMinimized(true)}
+                  aria-label="가이드 최소화"
+                  title="최소화"
+                >
+                  ×
+                </button>
+              </div>
+            </div>
+            <p className="guide-bubble-greeting">{greetingLine}</p>
+            <p className="guide-bubble-prompt">{promptLine}</p>
+            {(ctaLabel || secondaryLabel) && (
+              <div className="guide-bubble-actions">
+                {ctaLabel && ctaAction && (
+                  <button
+                    type="button"
+                    className="btn btn-primary btn-sm"
+                    onClick={ctaAction}
+                  >
+                    {ctaLabel}
+                  </button>
+                )}
+                {secondaryLabel && secondaryAction && (
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    onClick={secondaryAction}
+                  >
+                    {secondaryLabel}
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
+
+          <button
+            type="button"
+            className="guide-avatar-trigger"
+            onClick={() => setExpanded(true)}
+            aria-label="Studio Guide 상세 안내 열기"
+            title="클릭하여 더 물어보기"
+          >
+            <GuideCharacter mood={mood} size={80} />
+          </button>
+        </div>
+      )}
+    </aside>
+  );
+}

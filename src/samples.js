@@ -12,7 +12,7 @@ export const SAMPLES = {
   resubmit: {
     title: '아바타 상점: 시즌 배경 미리보기 후 구매 버튼 위치가 달라짐',
     fields: {
-      environment: 'QA 서버, 빌드 0.9.3-rc2, Galaxy S23 (Android 14)',
+      environment: 'QA 서버, 빌드 0.9.3-rc2, 테스트 PC QA-01',
       steps: [
         '1. 아바타 상점 > 배경 탭으로 이동한다.',
         '2. 시즌 배경 "별빛 광장"의 미리보기를 누른다.',

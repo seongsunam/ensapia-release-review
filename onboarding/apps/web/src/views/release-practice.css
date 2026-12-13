@@ -1,0 +1,24 @@
+.release-practice {
+  width: min(46rem, calc(100% - 2rem));
+  margin: 2rem auto 5rem;
+  color: #152932;
+}
+.release-practice form, .release-practice-notice {
+  display: grid;
+  gap: .8rem;
+  padding: 1.25rem;
+  margin-top: 1rem;
+  background: #fff;
+  border: 1px solid #cedfd9;
+  border-radius: .85rem;
+}
+.release-practice label { display: grid; gap: .35rem; font-weight: 650; }
+.release-practice input, .release-practice textarea {
+  border: 1px solid #b8c9c7;
+  border-radius: .45rem;
+  padding: .55rem;
+  width: 100%;
+  font: inherit;
+}
+.release-practice-actions { display: flex; gap: .6rem; flex-wrap: wrap; }
+.release-practice-notice p { margin: 0; }

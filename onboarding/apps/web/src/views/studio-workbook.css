@@ -1,0 +1,25 @@
+.studio-workbook { width: min(100%, 72rem); margin: auto; color: #162940; word-break: keep-all; }
+.studio-workbook-hero { padding: clamp(1rem, 3vw, 2rem); border: 1px solid #e3d8ce; border-radius: 1rem; background: #faf4ed; }
+.studio-workbook-hero h1 { margin: .4rem 0 .35rem; font-size: clamp(1.6rem, 3vw, 2.3rem); letter-spacing: -.035em; }
+.studio-workbook p, .studio-workbook li { color: #415671; line-height: 1.5; }
+.studio-workbook-hero p { margin: 0; }
+.studio-workbook-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: start; gap: .85rem; margin: .85rem 0 1.2rem; }
+.studio-workbook-material { display: grid; gap: .75rem; min-width: 0; }
+.studio-workbook-panel { min-width: 0; border: 1px solid #dae3ed; border-radius: .85rem; background: #fff; padding: clamp(.85rem, 2vw, 1.2rem); }
+.studio-workbook-panel h2 { margin: 0 0 .4rem; font-size: 1.12rem; }
+.studio-workbook-panel p { margin: .35rem 0; }
+.studio-workbook-panel ul { margin: .55rem 0 0; padding-left: 1.2rem; }
+.studio-workbook-brief { display: grid; gap: .4rem; margin-bottom: 0; padding: .65rem .75rem; background: #f0f4f9; border-radius: .6rem; }
+.studio-workbook dt { font-weight: 730; }
+.studio-workbook dd { margin: .12rem 0 .25rem; color: #3c506a; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.studio-workbook-table { overflow-x: auto; }
+.studio-workbook table { width: 100%; border-collapse: collapse; text-align: left; font-size: .92rem; line-height: 1.44; }
+.studio-workbook th, .studio-workbook td { padding: .5rem .58rem; border-bottom: 1px solid #dce5ee; vertical-align: top; }
+.studio-workbook thead { color: #1e354e; background: #eaf0f6; }
+.studio-workbook-form, .studio-workbook-form label { display: grid; gap: .55rem; }
+.studio-workbook-form label span { font-size: .88rem; color: #4a607b; }
+.studio-workbook textarea { width: 100%; resize: vertical; padding: .55rem .65rem; border: 1px solid #a9bbcf; border-radius: .55rem; font: inherit; color: #142943; background: #fff; }
+.studio-workbook-result, .studio-workbook-example { padding: .7rem .75rem; border-radius: .58rem; background: #eef4fa; }
+.studio-workbook-result h3 { margin: 0; font-size: 1rem; }
+.studio-workbook-example summary { cursor: pointer; font-weight: 710; }
+@media (max-width: 760px) { .studio-workbook-grid { grid-template-columns: minmax(0, 1fr); } }

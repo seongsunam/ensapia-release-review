@@ -1,0 +1,109 @@
+import type { ReactNode } from "react";
+import { GuideCharacter } from "./GuideCharacter";
+import { Link } from "react-router-dom";
+import { StudioBrand } from "./StudioBrand";
+
+export const preboardingSteps = [
+  "합격 안내",
+  "입사 제안",
+  "회사 · 소속팀",
+  "입사 서류",
+  "첫 출근",
+  "준비 완료",
+] as const;
+
+export function StudioPreboardingPath({
+  current,
+  available,
+  completed,
+  overlay = false,
+  showBrand = false,
+  onSelect,
+}: {
+  current: number;
+  available: number;
+  completed: readonly number[];
+  overlay?: boolean | undefined;
+  showBrand?: boolean | undefined;
+  onSelect: (step: number) => void;
+}) {
+  const pillNav = (
+    <nav
+      className={`gc-pb-pill-stepper ${overlay ? "gc-pb-pill-stepper-float" : "gc-pb-pill-stepper-light"}`}
+      aria-label="입사 전 안내 단계"
+    >
+      <ol>
+        {preboardingSteps.map((step, index) => {
+          const label = step;
+          const isCurrent = current === index;
+          const isDone = completed.includes(index);
+          const isLocked = index > available;
+          return (
+            <li key={step}>
+              <button
+                type="button"
+                className={`gc-pb-dot-btn${isCurrent ? " is-current" : ""}${isDone ? " is-done" : ""}`}
+                aria-current={isCurrent ? "step" : undefined}
+                aria-label={`${index + 1}단계 ${label}${isDone ? " (완료)" : isCurrent ? " (현재)" : ""}`}
+                title={`${index + 1}. ${label}`}
+                disabled={isLocked}
+                onClick={() => onSelect(index)}
+              >
+                <span className="gc-pb-dot" aria-hidden="true" />
+                {isCurrent && <span className="gc-pb-dot-label">{label}</span>}
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
+  );
+
+  if (overlay) {
+    return <div className="gc-pb-floating-nav">{pillNav}</div>;
+  }
+
+  return (
+    <header className="gc-pb-slim-header">
+      <div className="gc-pb-slim-left">
+        {showBrand ? (
+          <Link
+            to="/employee/preboarding"
+            className="gc-pb-slim-brand"
+            aria-label="ENSAPIA 프리보딩 첫 단계"
+            onClick={() => onSelect(0)}
+          >
+            <StudioBrand />
+          </Link>
+        ) : (
+          <span className="gc-pb-slim-tag">입사 전 안내</span>
+        )}
+      </div>
+      <div className="gc-pb-slim-center">{pillNav}</div>
+      <div className="gc-pb-slim-right" aria-live="polite">
+        <span className="gc-pb-slim-count">
+          {current + 1} / {preboardingSteps.length}
+        </span>
+      </div>
+    </header>
+  );
+}
+
+export function StudioGuideNext({
+  children,
+  action,
+}: {
+  children: ReactNode;
+  action: ReactNode;
+}) {
+  return (
+    <div className="gc-guide-next" aria-label="ENSAPIA 안내">
+      <GuideCharacter size={56} mood="guiding" />
+      <div className="gc-guide-copy">
+        <strong>ENSAPIA</strong>
+        <p>{children}</p>
+      </div>
+      {action}
+    </div>
+  );
+}

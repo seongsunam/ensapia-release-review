@@ -1,0 +1,273 @@
+:root {
+  --ensapia-navy: #192842;
+  --ensapia-muted: #536174;
+  --ensapia-line: #e5e7ec;
+  --ensapia-warm: #fcf2eb;
+  --ensapia-accent: #a94222;
+  --ink: var(--ensapia-navy);
+  --ground: #faf9f7;
+  --line: var(--ensapia-line);
+  --action: var(--ensapia-navy);
+  --action-hover: #30445f;
+  --tint: var(--ensapia-warm);
+  --focus: var(--ensapia-accent);
+}
+
+[data-role="EM"] {
+  --ink: var(--ensapia-navy);
+  --muted: var(--ensapia-muted);
+  --line: var(--ensapia-line);
+  --action: var(--ensapia-navy);
+  --action-hover: #30445f;
+  --tint: var(--ensapia-warm);
+}
+
+.v4-admin-app {
+  --v4-navy: var(--ensapia-navy);
+  --v4-navy-card: #283c58;
+  --v4-blue: var(--ensapia-navy);
+  --v4-blue-hover: #30445f;
+  --v4-blue-soft: var(--ensapia-warm);
+  --v4-blue-text: #8c3b23;
+  --v4-bg: #faf9f7;
+  --v4-rail: #fff;
+  --v4-line: var(--ensapia-line);
+  --v4-line-soft: #eeece9;
+  --v4-ink: var(--ensapia-navy);
+  --v4-muted: var(--ensapia-muted);
+  --v4-kicker: var(--ensapia-muted);
+}
+
+.v4-topbar,
+.em-header,
+.em-bottom-nav {
+  color: var(--ensapia-navy);
+  background: #fff;
+  border-bottom: 1px solid var(--ensapia-line);
+  box-shadow: none;
+}
+
+.v4-nav-toggle-btn,
+.v4-topbar-company,
+.v4-topbar-version {
+  color: var(--ensapia-muted);
+}
+
+.v4-nav-toggle-btn {
+  background: #f4f5f7;
+}
+.v4-nav-toggle-btn:hover {
+  background: var(--ensapia-warm);
+}
+.v4-topbar-company {
+  border-color: var(--ensapia-line);
+}
+.v4-topbar-avatar {
+  background: #f0f2f6;
+  color: var(--ensapia-navy);
+}
+.em-brand :where(.studio-ojt-logo) {
+  width: clamp(108px, 12vw, 146px);
+}
+
+.em-avatar,
+.em-avatar-lg {
+  background: var(--ensapia-navy) !important;
+}
+
+.em-nav-item-active,
+.em-bottom-item-active {
+  background: var(--ensapia-warm) !important;
+  color: var(--ensapia-navy) !important;
+}
+
+.v4-nav-item-active,
+.v4-nav-item-active .v4-nav-ico,
+.em-nav-item-active svg,
+.em-bottom-item-active svg {
+  color: var(--ensapia-accent);
+}
+
+.v4-nav-item-active {
+  background: var(--ensapia-warm);
+}
+.v4-nav-item-active .v4-nav-text {
+  color: var(--ensapia-navy);
+}
+
+.v4-pagehead,
+.ensapia-admin-intro {
+  border-bottom: 1px solid var(--ensapia-line);
+  padding-block-end: 18px;
+}
+
+.ensapia-admin-intro {
+  background: linear-gradient(110deg, #fffaf7, #f8e9e0);
+  padding: clamp(20px, 3vw, 34px);
+  border: 1px solid #f0e4dd;
+  border-radius: 20px;
+}
+.ensapia-admin-intro p {
+  max-width: 60ch;
+  word-break: keep-all;
+}
+
+.v4-admin-app .biz-preview-hero {
+  color: var(--ensapia-navy);
+  background:
+    linear-gradient(90deg, #fffaf7 42%, #fffaf7d9 67%, #fffaf766),
+    url("/brand/site/ensapia-hero-earth.webp") right center / 58% auto no-repeat,
+    #fffaf7;
+  border: 1px solid #f0e4dd;
+}
+
+.v4-admin-app
+  .biz-preview-hero
+  :is(h3, p, .biz-preview-kicker, .biz-preview-meta) {
+  color: var(--ensapia-navy);
+}
+
+.v4-admin-app :is(.v4-panel, .biz-card, .kpi-card) {
+  background: #fff;
+  border-radius: 16px;
+  border-color: var(--ensapia-line);
+  box-shadow: none;
+}
+
+.v4-admin-app :is(.v4-btn, .btn),
+.em-shell .btn {
+  border-radius: 999px;
+}
+
+.v4-admin-app :is(.input, .select, .textarea):focus,
+.em-shell :is(.input, .select, .textarea):focus {
+  border-color: var(--ensapia-accent);
+  box-shadow: 0 0 0 3px #a9422225;
+}
+
+.pb-rail {
+  background: #fff;
+  border-color: var(--ensapia-line);
+}
+
+.pb-rail-step-active {
+  color: var(--ensapia-navy);
+  border-bottom-color: var(--ensapia-accent);
+}
+
+.pb-rail-step-active .pb-rail-num {
+  background: var(--ensapia-warm);
+  color: var(--ensapia-accent);
+}
+
+.pb-rail-step-done .pb-rail-num {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.em-shell
+  :is(
+    .pb-eyebrow,
+    .em-home-kicker,
+    .guide-bubble-name,
+    .guide-fab-label,
+    .jm-block-label
+  ) {
+  color: var(--ensapia-accent);
+}
+
+.em-shell .em-home-hero {
+  padding: clamp(20px, 4vw, 48px);
+  background: #fdf5ef;
+  border: 1px solid #f1e5dc;
+  border-radius: 22px;
+}
+
+.em-shell .em-home-meter {
+  background: #fff;
+  border-color: var(--ensapia-line);
+}
+.em-shell .progress-fill {
+  background: var(--ensapia-navy);
+}
+.em-shell .jm-mode-btn-active {
+  background: var(--ensapia-navy);
+  color: #fff;
+}
+.em-shell .jm-progress-pill {
+  color: var(--ensapia-navy);
+  background: var(--ensapia-warm);
+  border-color: #efded2;
+}
+
+.em-shell .jm-progress-pill strong {
+  color: var(--ensapia-navy);
+}
+.em-shell .jm-stage-v31 {
+  border-color: var(--ensapia-line);
+}
+.em-shell .guide-speech-bubble {
+  border-color: #e9d8cc;
+}
+.em-shell .guide-fab-v31 {
+  border-color: #e9d8cc !important;
+}
+
+@media (max-width: 760px) {
+  .ensapia-admin-intro + .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ensapia-admin-intro + .kpi-grid .kpi-card {
+    padding: 12px;
+    min-width: 0;
+  }
+
+  .ensapia-admin-intro + .kpi-grid .kpi-value {
+    font-size: 23px;
+  }
+
+  .em-shell .guide-fab-v31 .guide-avatar-badge {
+    width: 42px;
+    height: 42px;
+  }
+
+  .em-shell .pb-rail-inner {
+    padding-inline: 12px;
+    gap: 3px;
+  }
+  .em-shell .pb-rail-step {
+    padding-inline: 9px;
+  }
+  .em-shell .em-bottom-item {
+    min-width: 0;
+    padding-inline: 2px;
+    font-size: 11px;
+  }
+  .em-shell .em-bottom-item > span {
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .em-shell .pb-btn:hover {
+    transform: none;
+  }
+}
+
+.pb-org-sources {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--ensapia-line);
+  border-radius: 12px;
+}
+
+.pb-org-sources summary {
+  width: fit-content;
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.pb-org-sources li {
+  margin-bottom: 4px;
+}

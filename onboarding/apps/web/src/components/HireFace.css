@@ -1,0 +1,23 @@
+.hire-face {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.aud-iso-npc-dot:has(.hire-face),
+.vo-employee-disc:has(.hire-face),
+.em-avatar:has(.hire-face),
+.em-avatar-lg:has(.hire-face),
+.apb-topbar-user > span:has(.hire-face) {
+  padding: 0;
+  overflow: hidden;
+}
+.hire-face-chip {
+  display: inline-block;
+  flex: none;
+  margin-right: 8px;
+  border-radius: 50%;
+  vertical-align: middle;
+  box-shadow: 0 0 0 1px #e3e7f3;
+}

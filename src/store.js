@@ -38,8 +38,10 @@ export function createStore({ analyze, now = () => new Date().toISOString() }) {
       if (!fields.observed && !fields.steps) throw new HttpError(400, '재현 절차나 관찰 결과 중 하나는 적어 주세요.');
       seq += 1;
       const r = { id: `RPT-${String(seq).padStart(3, '0')}`, title, status: 'review', versions: [], history: [], decision: null, request: null };
-      reports.unshift(r);
+      const activeReports = reports;
       const v = await addVersion(r, fields);
+      if (reports !== activeReports) throw new HttpError(409, '시연 데이터가 초기화되었습니다. 다시 제출해 주세요.');
+      reports.unshift(r);
       log(r, '보고자', 'submitted', '보고서를 제출했습니다.');
       log(r, '에이전트', 'analyzed', summary(v.analysis), { mode: v.analysis.mode });
       return r;
