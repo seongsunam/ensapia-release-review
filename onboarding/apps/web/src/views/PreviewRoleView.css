@@ -1,0 +1,216 @@
+.preview-role {
+  min-height: 100svh;
+  padding: 0 max(22px, calc((100vw - 1240px) / 2)) 40px;
+  background: #fff;
+  color: #192842;
+}
+
+.preview-role-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 76px;
+  border-bottom: 1px solid #eeedf0;
+}
+
+.preview-role-inner {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(290px, 0.85fr) minmax(0, 1.35fr);
+  gap: clamp(32px, 6vw, 88px);
+  margin-top: clamp(36px, 7vw, 94px);
+}
+
+.preview-role-intro h1 {
+  margin: 0;
+  font-size: clamp(40px, 5.4vw, 70px);
+  letter-spacing: -0.07em;
+  line-height: 1.08;
+}
+
+.preview-role-intro p {
+  max-width: 32ch;
+  margin: 17px 0 0;
+  color: #4e5d71;
+  font-size: clamp(15px, 1.4vw, 17px);
+  word-break: keep-all;
+}
+
+.preview-role-links {
+  display: grid;
+  gap: 12px;
+  margin-top: 34px;
+  max-width: 395px;
+}
+
+.preview-role-card {
+  display: grid;
+  grid-template-columns: 22px 1fr 20px;
+  align-items: center;
+  gap: 15px;
+  min-height: 73px;
+  padding: 14px 19px;
+  border: 1px solid #dce0e6;
+  border-radius: 18px;
+  background: #fff;
+  color: #192842;
+  text-decoration: none;
+}
+
+.preview-role-card:hover {
+  background: #f7f5f2;
+}
+.preview-role-card-primary {
+  background: #192842;
+  border-color: #192842;
+  color: #fff;
+}
+.preview-role-card-primary:hover {
+  background: #293d5a;
+}
+
+.preview-role-card strong,
+.preview-role-card small {
+  display: block;
+}
+.preview-role-card strong {
+  font-size: 17px;
+}
+.preview-role-card small {
+  margin-top: 3px;
+  font-size: 13px;
+  word-break: keep-all;
+}
+
+.preview-role-product {
+  color: #536174;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.preview-role-header-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.preview-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 14px;
+  border: 1px solid #d5dce6;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #334155;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+.preview-reset-btn:hover {
+  background: #f8fafc;
+  border-color: #94a3b8;
+  color: #192842;
+}
+
+.preview-reset-confirm {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px 5px 14px;
+  border-radius: 999px;
+  background: #fff4f2;
+  border: 1px solid #f4c2b9;
+  font-size: 13px;
+  font-weight: 600;
+  color: #9f2513;
+}
+.preview-reset-confirm-btn {
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: #e34027;
+  color: #ffffff;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 750;
+  cursor: pointer;
+}
+.preview-reset-confirm-btn:hover {
+  background: #c7321b;
+}
+.preview-reset-cancel-btn {
+  padding: 5px 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #475569;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.preview-reset-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 11px 16px;
+  border-radius: 12px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  font-size: 14px;
+  font-weight: 650;
+}
+.preview-reset-banner-close {
+  border: 0;
+  background: transparent;
+  color: #065f46;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+
+.preview-role-card:focus-visible,
+.studio-ojt-switch:focus-visible {
+  outline: 3px solid #b34925;
+  outline-offset: 4px;
+}
+
+.preview-role-photo {
+  display: block;
+  width: 100%;
+  height: clamp(340px, 40vw, 540px);
+  object-fit: cover;
+  object-position: center;
+  border-radius: 28px;
+  background: #f9e3d7;
+}
+
+@media (max-width: 720px) {
+  .preview-role-header {
+    min-height: 62px;
+  }
+  .preview-role-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .preview-role-intro h1 {
+    font-size: clamp(34px, 9.5vw, 54px);
+  }
+  .preview-role-links {
+    margin-top: 24px;
+  }
+  .preview-role-photo {
+    height: clamp(150px, 50vw, 310px);
+    border-radius: 20px;
+  }
+}

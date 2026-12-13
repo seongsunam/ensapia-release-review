@@ -1,0 +1,217 @@
+import { useState, type FormEvent, type ReactNode } from "react";
+import { ENSAPIA_JOB_PROFILES } from "../demo/ensapia-content";
+import type { PreboardingConfig, SyntheticHire } from "../demo/contracts";
+import { formatKoreanDate } from "../demo/helpers";
+import { StudioBrand } from "./StudioBrand";
+import { OfferSignaturePad } from "./OfferSignaturePad";
+
+type TermsRow = readonly [string, ReactNode];
+
+function resolveJobProfile(hire: SyntheticHire, config: PreboardingConfig) {
+  const isHrOps =
+    hire.department === "인사팀" &&
+    hire.roleTitle.toLowerCase().includes("hr operations");
+  if (isHrOps) {
+    return {
+      intro: ENSAPIA_JOB_PROFILES.hrOperations.intro,
+      dutyGroups: ENSAPIA_JOB_PROFILES.hrOperations.dutyGroups,
+      workplace: "1층 웰컴 로비",
+    };
+  }
+  return {
+    intro: config.teamIntroSummary,
+    dutyGroups: config.teamDuties.map((duty) => ({
+      title: duty.title,
+      items: [duty.detail],
+    })),
+    workplace: config.firstDayLocation,
+  };
+}
+
+function TermsSection({
+  title,
+  rows,
+}: {
+  title: string;
+  rows: readonly TermsRow[];
+}) {
+  return (
+    <section className="gc-offer-terms-section">
+      <h2>{title}</h2>
+      <dl>
+        {rows.map(([label, value]) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
+export function StudioOfferLetter({
+  hire,
+  config,
+  pending,
+  error,
+  onSave,
+}: {
+  hire: SyntheticHire;
+  config: PreboardingConfig;
+  pending: boolean;
+  error: string | null;
+  onSave: (signature: string) => Promise<void>;
+}) {
+  const profile = resolveJobProfile(hire, config);
+  const startDateFormatted = `${hire.startDate.slice(0, 4)}년 ${formatKoreanDate(hire.startDate)}`;
+
+  return (
+    <article className="gc-offer-paper" aria-labelledby="gc-offer-title">
+      <header className="gc-offer-masthead">
+        <StudioBrand />
+        <div>
+          <strong>신규 입사자 입사 제안 안내</strong>
+          <span>ENSAPIA · {hire.department}</span>
+        </div>
+      </header>
+
+      <div className="gc-offer-heading">
+        <h1 id="gc-offer-title">입사 제안 및 직무 안내</h1>
+        <p>{profile.intro}</p>
+      </div>
+
+      <dl className="gc-offer-reference">
+        <div>
+          <dt>수신</dt>
+          <dd>{hire.name} 님</dd>
+        </div>
+        <div>
+          <dt>소속 · 직무</dt>
+          <dd>
+            {hire.department} · {hire.roleTitle}
+          </dd>
+        </div>
+        <div>
+          <dt>입사 예정일</dt>
+          <dd>{startDateFormatted}</dd>
+        </div>
+      </dl>
+
+      <section className="gc-offer-terms-section" aria-labelledby="apb-duties-title">
+        <h2 id="apb-duties-title">주요 담당 업무</h2>
+        <div className="apb-duty-groups">
+          {profile.dutyGroups.map((group) => (
+            <article key={group.title} className="apb-duty-card">
+              <h3>{group.title}</h3>
+              <ul>
+                {group.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <TermsSection
+        title="근무조건 안내"
+        rows={[
+          ["고용형태", "정규직"],
+          ["소속 · 직무", `${hire.department} · ${hire.roleTitle}`],
+          ["근무지", profile.workplace],
+          ["입사일", startDateFormatted],
+          ["급여 · 수습", "개별 입사 조건에 따름"],
+          ["근무시간", "회사 및 직무 근무 기준에 따름"],
+          ["복리후생", "교육·계정·장비 안내는 3단계에서 확인"],
+          ["입사 담당", `ENSAPIA ${hire.hrContactName}`],
+        ]}
+      />
+
+      <footer
+        className="gc-offer-attestation"
+        aria-labelledby="gc-offer-sign-title"
+      >
+        <p className="gc-offer-legal">
+          본 확인은 입사 제안 수락 절차이며, 근로계약서·연봉계약서는 첫 출근 오전 공통 온보딩 시간에 인사팀 안내와 함께 직접 작성·서명합니다.
+        </p>
+        <div className="gc-offer-sign-block">
+          <div className="gc-offer-sign-head">
+            <div>
+              <h2 id="gc-offer-sign-title">입사 제안 수락 확인</h2>
+              <p>
+                수신인 <strong>{hire.name}</strong> ({hire.code})
+              </p>
+            </div>
+            {hire.offerAccepted && (
+              <span className="pill pill-success">수락 완료</span>
+            )}
+          </div>
+          {hire.offerAccepted ? (
+            <div className="gc-offer-saved" role="status">
+              <p>
+                {hire.offerSignatureName ?? hire.name}님이{" "}
+                <strong>{hire.offerAcceptedAt}</strong>에 입사 제안을 수락했어요.
+                이 안내서는 언제든 다시 열어 볼 수 있어요.
+              </p>
+            </div>
+          ) : (
+            <SignatureForm
+              key={hire.id}
+              hireName={hire.name}
+              pending={pending}
+              error={error}
+              onSave={onSave}
+            />
+          )}
+        </div>
+      </footer>
+    </article>
+  );
+}
+
+function SignatureForm({
+  hireName,
+  pending,
+  error,
+  onSave,
+}: {
+  hireName: string;
+  pending: boolean;
+  error: string | null;
+  onSave: (signature: string) => Promise<void>;
+}) {
+  const [signature, setSignature] = useState<string | null>(null);
+  const [acknowledged, setAcknowledged] = useState(false);
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (signature && acknowledged && !pending) void onSave(hireName);
+  }
+
+  return (
+    <form className="gc-offer-sign-form" onSubmit={submit}>
+      <OfferSignaturePad onChange={setSignature} />
+      <label className="gc-offer-acknowledge">
+        <input
+          type="checkbox"
+          checked={acknowledged}
+          onChange={(event) => setAcknowledged(event.target.checked)}
+        />
+        <span>위 입사 제안과 직무·근무조건 안내를 확인했고, 입사 제안을 수락합니다.</span>
+      </label>
+      {error && (
+        <p className="gc-signature-error" role="alert">
+          {error}
+        </p>
+      )}
+      <button
+        type="submit"
+        className="btn btn-primary"
+        disabled={!acknowledged || !signature || pending}
+      >
+        {pending ? "저장 중…" : "서명하고 입사 제안 수락"}
+      </button>
+    </form>
+  );
+}

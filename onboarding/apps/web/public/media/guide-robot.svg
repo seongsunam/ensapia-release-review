@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="shell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e9eeff"/><stop offset="1" stop-color="#b9c6f4"/></linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b78ee"/><stop offset="1" stop-color="#2a3fb0"/></linearGradient>
+    <linearGradient id="visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27357a"/><stop offset="1" stop-color="#0f1638"/></linearGradient>
+    <radialGradient id="eye" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#9fe9ff"/><stop offset="1" stop-color="#4fb8ff"/></radialGradient>
+  </defs>
+  <ellipse cx="60" cy="112" rx="26" ry="4" fill="#1c2a6b" opacity=".16"/>
+  <!-- antenna -->
+  <path d="M60 22V11" stroke="#8fa0dd" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="60" cy="8.5" r="5" fill="url(#blue)"/><circle cx="58.5" cy="7" r="1.6" fill="#fff" opacity=".8"/>
+  <!-- body -->
+  <path d="M36 84c0-9 9-14 24-14s24 5 24 14v9c0 9-9 14-24 14s-24-5-24-14z" fill="url(#shell)" stroke="#a9b7ea" stroke-width="1.5"/>
+  <path d="M46 78h28l-4 9H50z" fill="url(#blue)"/>
+  <circle cx="60" cy="96" r="4.5" fill="#fff" stroke="#3350d2" stroke-width="2"/>
+  <!-- arms -->
+  <path d="M35 86c-9 1-13 7-12 14" fill="none" stroke="url(#blue)" stroke-width="7" stroke-linecap="round"/>
+  <path d="M85 84c8-3 13-10 12-18" fill="none" stroke="url(#blue)" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="97" cy="64" r="5.5" fill="url(#shell)" stroke="#a9b7ea" stroke-width="1.5"/>
+  <circle cx="23" cy="101" r="5.5" fill="url(#shell)" stroke="#a9b7ea" stroke-width="1.5"/>
+  <!-- ears -->
+  <rect x="17" y="40" width="9" height="20" rx="4.5" fill="url(#blue)"/>
+  <rect x="94" y="40" width="9" height="20" rx="4.5" fill="url(#blue)"/>
+  <!-- head -->
+  <rect x="22" y="20" width="76" height="58" rx="26" fill="url(#shell)" stroke="#a9b7ea" stroke-width="1.5"/>
+  <path d="M34 27c8-4 20-5 30-4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+  <rect x="31" y="33" width="58" height="35" rx="16" fill="url(#visor)"/>
+  <ellipse cx="47" cy="49" rx="6" ry="7" fill="url(#eye)"/>
+  <ellipse cx="73" cy="49" rx="6" ry="7" fill="url(#eye)"/>
+  <path d="M53 59c4 3.5 10 3.5 14 0" fill="none" stroke="#9fe9ff" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="39" cy="58" r="3" fill="#ff9fb5" opacity=".55"/><circle cx="81" cy="58" r="3" fill="#ff9fb5" opacity=".55"/>
+</svg>

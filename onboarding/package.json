@@ -1,0 +1,24 @@
+{
+  "name": "ensapia-onboarding",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "packageManager": "npm@11.6.1",
+  "workspaces": [
+    "packages/shared",
+    "apps/web"
+  ],
+  "scripts": {
+    "build": "npm run build -w @ensapia/shared && npm run build -w @ensapia/web",
+    "dev": "npm run build -w @ensapia/shared && npm run dev -w @ensapia/web",
+    "start": "node ../server.js",
+    "test": "npm run build -w @ensapia/shared && npm test -w @ensapia/shared && npm test -w @ensapia/web && node --test \"../test/*.test.js\""
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "@types/node": "24.19.4"
+  }
+}

@@ -2,11 +2,13 @@ import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { serveOnboarding } from './src/onboarding-static.mjs';
 import { FIELDS, GUIDE, GUIDE_TITLE, OWNERS, PRIORITIES } from './src/guide.js';
 import { SAMPLES } from './src/samples.js';
 import { normalizeFields } from './src/analyzer.js';
 import { analyze, currentMode } from './src/llm.js';
 import { HttpError, createStore } from './src/store.js';
+import { createJourneyHandler } from './src/journey/handler.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const STATIC = {
@@ -34,6 +36,7 @@ async function readJson(req) {
 
 export function createApp({ analyzeFn = analyze } = {}) {
   const store = createStore({ analyze: analyzeFn });
+  const handleJourney = createJourneyHandler({ store });
   const state = () => ({
     mode: currentMode(), reports: store.list(),
     guide: { title: GUIDE_TITLE, items: GUIDE }, fields: FIELDS, priorities: PRIORITIES, owners: OWNERS, samples: SAMPLES,
@@ -44,13 +47,16 @@ export function createApp({ analyzeFn = analyze } = {}) {
     return f;
   };
 
-  async function route(req, url) {
+  async function route(req, url, res) {
     const m = url.pathname.match(/^\/api\/reports\/(RPT-\d+)\/(request-info|resubmit|approve)$/);
     if (req.method === 'GET' && url.pathname === '/api/state') return state();
     if (req.method !== 'POST') throw new HttpError(404, '없는 경로입니다.');
     const body = await readJson(req);
     if (url.pathname === '/api/reset') store.reset();
-    else if (url.pathname === '/api/reports') await store.submit({ title: clip(body.title).slice(0, 120), fields: fieldsOf(body) });
+    else if (url.pathname === '/api/reports') {
+      const report = await store.submit({ title: clip(body.title).slice(0, 120), fields: fieldsOf(body) });
+      res.setHeader('X-Report-Id', report.id);
+    }
     else if (m?.[2] === 'request-info') store.requestInfo(m[1], { note: clip(body.note) });
     else if (m?.[2] === 'resubmit') await store.resubmit(m[1], { fields: fieldsOf(body) });
     else if (m?.[2] === 'approve') store.approve(m[1], { priority: body.priority, owner: body.owner, note: clip(body.note) });
@@ -61,8 +67,10 @@ export function createApp({ analyzeFn = analyze } = {}) {
   return http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://localhost');
     try {
+      if (await serveOnboarding(req, res, url.pathname, ROOT)) return;
+      if (await handleJourney(req, res, url.pathname)) return;
       if (url.pathname.startsWith('/api/')) {
-        const data = await route(req, url);
+        const data = await route(req, url, res);
         res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' });
         return res.end(JSON.stringify(data));
       }

@@ -1,0 +1,174 @@
+/* Pre-boarding step 03 — chapter bar and pager. Scoped to .apc-*. */
+
+.apc-bar {
+  position: sticky;
+  top: 72px;
+  z-index: 20;
+  display: grid;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--apb-line, #e9e1d7);
+  border-radius: var(--apb-radius, 18px);
+  background: rgb(255 255 255 / 95%);
+  box-shadow: var(--apb-shadow);
+  backdrop-filter: blur(10px);
+}
+
+.apc-bar-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.apc-bar-head .apb-eyebrow {
+  margin: 0;
+}
+
+.apc-bar-head p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin: 0;
+  color: var(--apb-muted, #586276);
+  font-size: 0.82rem;
+}
+
+.apc-bar-head strong {
+  color: var(--apb-navy, #182749);
+  font-variant-numeric: tabular-nums;
+}
+
+.apc-bar-head small {
+  color: var(--apb-muted, #586276);
+  font-size: 0.74rem;
+}
+
+.apc-chips {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: none;
+}
+
+.apc-chips li {
+  flex: 1 0 auto;
+}
+
+.apc-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 36px;
+  padding: 0 10px 0 5px;
+  border: 1px solid var(--apb-line, #e9e1d7);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--apb-ink, #141c2e);
+  font: inherit;
+  font-size: 0.83rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.apc-chip > span {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--apb-info-bg, #f1ede8);
+  color: var(--apb-muted, #586276);
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.apc-chip.is-read > span {
+  background: var(--apb-done-bg, #e6f5ee);
+  color: var(--apb-done, #0d7350);
+}
+
+.apc-chip.is-current {
+  border-color: var(--apb-navy, #182749);
+  background: var(--apb-navy, #182749);
+  color: #fff;
+}
+
+.apc-chip.is-current > span {
+  background: var(--apb-orange, #e34027);
+  color: #fff;
+}
+
+.apc-chip:hover:not(.is-current) {
+  border-color: rgb(24 39 73 / 30%);
+}
+
+.apc-chip:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--apb-orange, #e34027) 55%, white);
+  outline-offset: 2px;
+}
+
+.apc-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--apb-line, #e9e1d7);
+}
+
+.apc-pager-count {
+  color: var(--apb-muted, #586276);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Below 1024px the step strip (about 70px tall) becomes sticky above this bar:
+   at the top of the page when embedded, under the 64px top bar otherwise. */
+@media (max-width: 1023px) {
+  .apc-bar {
+    top: 142px;
+  }
+
+  .apb-shell-embedded .apc-bar {
+    top: 78px;
+  }
+}
+
+@media (max-width: 900px) {
+  .apc-bar {
+    padding: 10px;
+  }
+
+  .apc-bar-head small {
+    display: none;
+  }
+
+  .apc-chips li {
+    flex: 0 0 auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .apc-pager {
+    flex-wrap: wrap;
+  }
+
+  .apc-pager-count {
+    display: none;
+  }
+
+  .apc-pager .apb-btn-primary {
+    flex: 1 1 100%;
+    justify-content: center;
+    order: -1;
+  }
+}

@@ -1,0 +1,371 @@
+{
+  "schemaVersion": "1.0.0",
+  "fixtureKind": "fake_only",
+  "disclaimer": "ENSAPIA 해커톤용 시연. 모든 인물, 일정, 서류, 조직과 업무 기록은 새로 구성한 가상 데이터입니다.",
+  "clock": {
+    "startKST": "2026-12-14T10:00:00+09:00",
+    "joinKST": "2026-12-21T09:30:00+09:00",
+    "offerReplyDeadlineKST": "2026-12-16T18:00:00+09:00"
+  },
+  "company": {
+    "id": "ENS-WORLD-DEMO",
+    "displayName": "ENSAPIA",
+    "referenceNote": "디지털 월드 서비스 운영팀을 배경으로 한 해커톤 시나리오",
+    "hrInbox": "입사 지원 데스크 (가상)",
+    "exampleOffice": "디지털 월드 스튜디오 (가상)"
+  },
+  "candidate": {
+    "candidateId": "ENS-CANDIDATE-01",
+    "journeyId": "ENS-JOURNEY-01",
+    "atsApplicationId": "ENS-APPLICATION-01",
+    "source": "가상 입사자 인계",
+    "name": "정하람 (가상)",
+    "jobTrack": "디지털 월드 운영 · 서비스 QA",
+    "orgUnitId": "team-ops-support",
+    "startKST": "2026-12-21T09:30:00+09:00",
+    "offerStatus": "awaiting_response",
+    "firstDayInfoIsVisibleBeforeAllDocsApproved": true
+  },
+  "orgUnits": [
+    {
+      "id": "company",
+      "parentId": null,
+      "name": "ENSAPIA",
+      "visibleToCandidate": true
+    },
+    {
+      "id": "hq-ops",
+      "parentId": "company",
+      "name": "디지털 월드 사업본부",
+      "visibleToCandidate": true
+    },
+    {
+      "id": "team-ops-support",
+      "parentId": "hq-ops",
+      "name": "디지털 월드 운영팀",
+      "visibleToCandidate": true
+    },
+    {
+      "id": "team-ops-planning",
+      "parentId": "hq-ops",
+      "name": "콘텐츠 운영기획팀",
+      "visibleToCandidate": true
+    },
+    {
+      "id": "dept-hr",
+      "parentId": "company",
+      "name": "인사팀",
+      "visibleToCandidate": true
+    },
+    {
+      "id": "dept-it",
+      "parentId": "company",
+      "name": "IT 헬프데스크",
+      "visibleToCandidate": true
+    },
+    {
+      "id": "dept-general",
+      "parentId": "company",
+      "name": "총무",
+      "visibleToCandidate": true
+    }
+  ],
+  "profiles": [
+    {
+      "id": "person-lead",
+      "name": "윤서하",
+      "title": "디지털 월드 운영팀 팀장",
+      "orgUnitId": "team-ops-support",
+      "relation": "직속 리더",
+      "career": "콘텐츠 검수 책임자 역할 (가상)",
+      "currentWork": [
+        "출시 점검 우선순위 조정",
+        "콘텐츠·QA 간 일정 조율",
+        "운영 검토 결과 승인"
+      ],
+      "askWhen": [
+        "출시 일정 조율",
+        "담당 범위가 겹칠 때"
+      ],
+      "firstMeeting": "입사일 11:00 팀 인사",
+      "backupContactId": "person-mentor",
+      "candidateVisibility": true,
+      "publishState": "published"
+    },
+    {
+      "id": "person-mentor",
+      "name": "문하진",
+      "title": "디지털 월드 운영팀 선임 매니저",
+      "orgUnitId": "team-ops-support",
+      "relation": "OJT 멘토",
+      "career": "아바타 상점 품질 점검 멘토 역할 (가상)",
+      "currentWork": [
+        "테스트 빌드 확인",
+        "첫 주 업무 배정",
+        "재현 절차 검토"
+      ],
+      "askWhen": [
+        "재현 메모 작성",
+        "테스트 범위 해석"
+      ],
+      "firstMeeting": "D+1 14:00 업무 흐름 설명",
+      "backupContactId": "person-lead",
+      "candidateVisibility": true,
+      "publishState": "published"
+    },
+    {
+      "id": "person-buddy",
+      "name": "유다온",
+      "title": "디지털 월드 운영팀 매니저",
+      "orgUnitId": "team-ops-support",
+      "relation": "버디",
+      "career": "첫 주 업무 환경 안내 역할 (가상)",
+      "currentWork": [
+        "스튜디오 안내",
+        "테스트 월드 이용법 소개"
+      ],
+      "askWhen": [
+        "첫날 이동",
+        "시연 화면 이용"
+      ],
+      "firstMeeting": "입사일 12:00 점심",
+      "backupContactId": "person-mentor",
+      "candidateVisibility": true,
+      "publishState": "published"
+    },
+    {
+      "id": "person-planning",
+      "name": "최이든",
+      "title": "콘텐츠 운영기획팀 매니저",
+      "orgUnitId": "team-ops-planning",
+      "relation": "전임자·인수인계",
+      "career": "시즌 콘텐츠 인수인계 역할 (가상)",
+      "currentWork": [
+        "시즌 배경 공개 범위 정리",
+        "출시 점검 일정 공유"
+      ],
+      "askWhen": [
+        "콘텐츠 예외 상황",
+        "공유 일정 확인"
+      ],
+      "firstMeeting": "D+2 10:00 인수인계",
+      "backupContactId": "person-lead",
+      "candidateVisibility": true,
+      "publishState": "published"
+    },
+    {
+      "id": "person-people",
+      "name": "김지온",
+      "title": "인사팀 매니저",
+      "orgUnitId": "dept-hr",
+      "relation": "입사 담당 HR",
+      "career": "입사자 일정과 안내 담당 역할 (가상)",
+      "currentWork": [
+        "첫날 순서 확인",
+        "시연 서류 수신",
+        "멘토 인계"
+      ],
+      "askWhen": [
+        "시연 서류 보완",
+        "첫날 시간·장소"
+      ],
+      "firstMeeting": "입사일 09:00 안내데스크",
+      "backupContactId": null,
+      "candidateVisibility": true,
+      "publishState": "published"
+    }
+  ],
+  "companyContent": [
+    {
+      "id": "intro",
+      "title": "우리 회사는 어떤 일을 하나요?",
+      "section": "회사 소개",
+      "status": "published",
+      "version": 1,
+      "scope": "preboarding_public"
+    },
+    {
+      "id": "principles",
+      "title": "일하는 네 가지 원칙",
+      "section": "운영 원칙",
+      "status": "published",
+      "version": 1,
+      "scope": "preboarding_public"
+    },
+    {
+      "id": "report",
+      "title": "업무 보고·의사결정",
+      "section": "업무 방식",
+      "status": "published",
+      "version": 1,
+      "scope": "preboarding_public"
+    },
+    {
+      "id": "collaboration",
+      "title": "회의·협업·문의",
+      "section": "협업 문화",
+      "status": "published",
+      "version": 1,
+      "scope": "preboarding_public"
+    },
+    {
+      "id": "workstyle",
+      "title": "근무·휴가와 첫날",
+      "section": "근무 문화",
+      "status": "published",
+      "version": 1,
+      "scope": "preboarding_public"
+    },
+    {
+      "id": "security",
+      "title": "업무 정보의 보호",
+      "section": "정보보호",
+      "status": "published",
+      "version": 1,
+      "scope": "preboarding_public"
+    }
+  ],
+  "documentTypes": [
+    {
+      "type": "EDUCATION_CERT",
+      "name": "최종학교 졸업(학위) 증명서",
+      "requiredLevel": "conditional",
+      "sampleUpload": true,
+      "existingATSAcceptable": true,
+      "defaultRequest": "requested",
+      "accessRole": "hr"
+    },
+    {
+      "type": "RESIDENT_CERT",
+      "name": "주민등록등본",
+      "requiredLevel": "conditional_legal_review",
+      "sampleUpload": true,
+      "existingATSAcceptable": false,
+      "defaultRequest": "not_requested",
+      "accessRole": "hr_restricted",
+      "notice": "실제 사본 요청 전 필요성·마스킹·법적 근거 검토"
+    },
+    {
+      "type": "BANK_PROOF",
+      "name": "통장 사본",
+      "requiredLevel": "conditional",
+      "sampleUpload": true,
+      "existingATSAcceptable": true,
+      "defaultRequest": "requested",
+      "accessRole": "payroll_only"
+    },
+    {
+      "type": "PRIVACY",
+      "name": "개인정보 처리 안내 및 필요한 경우 목적별 동의",
+      "requiredLevel": "purpose_specific",
+      "sampleUpload": false,
+      "defaultRequest": "requested",
+      "accessRole": "hr"
+    },
+    {
+      "type": "EMERGENCY_CONTACT",
+      "name": "비상연락처",
+      "requiredLevel": "conditional",
+      "sampleUpload": false,
+      "defaultRequest": "requested",
+      "accessRole": "hr_restricted"
+    },
+    {
+      "type": "CAREER_CERT",
+      "name": "경력증명서",
+      "requiredLevel": "conditional_experienced",
+      "sampleUpload": true,
+      "existingATSAcceptable": true,
+      "defaultRequest": "requested",
+      "accessRole": "hr"
+    },
+    {
+      "type": "BADGE_PHOTO",
+      "name": "증명사진/사원증 사진",
+      "requiredLevel": "conditional",
+      "sampleUpload": true,
+      "existingATSAcceptable": false,
+      "defaultRequest": "requested",
+      "accessRole": "hr_general_affairs"
+    },
+    {
+      "type": "ID_CHECK",
+      "name": "신분증 사전 확인(예시)",
+      "requiredLevel": "conditional_legal_review",
+      "sampleUpload": true,
+      "defaultRequest": "not_requested",
+      "accessRole": "hr_restricted",
+      "notice": "실제 이미지 저장/전송/무단 수집 금지, 현장 확인 대안"
+    }
+  ],
+  "firstDay": {
+    "whenKST": "2026-12-21T09:30:00+09:00",
+    "place": "디지털 월드 스튜디오 안내데스크 (가상)",
+    "dressCode": "비즈니스 캐주얼(가상)",
+    "welcomeBuddyProfileId": "person-buddy",
+    "contactProfileId": "person-people",
+    "schedule": [
+      {
+        "at": "09:30",
+        "item": "인사 담당자와 첫날 안내"
+      },
+      {
+        "at": "10:15",
+        "item": "디지털 월드 스튜디오 둘러보기"
+      },
+      {
+        "at": "11:00",
+        "item": "운영팀과 첫인사"
+      },
+      {
+        "at": "12:00",
+        "item": "버디와 점심"
+      },
+      {
+        "at": "14:00",
+        "item": "테스트 월드와 출시 점검 실습"
+      }
+    ]
+  },
+  "sampleFiles": [
+    {
+      "id": "sample-degree",
+      "fileName": "학력확인_시연-A.pdf",
+      "onlyMetadata": true
+    },
+    {
+      "id": "sample-bank",
+      "fileName": "급여준비_시연-A_항목누락.pdf",
+      "onlyMetadata": true
+    },
+    {
+      "id": "sample-photo",
+      "fileName": "아바타프로필_시연-A.png",
+      "onlyMetadata": true
+    },
+    {
+      "id": "sample-career",
+      "fileName": "경력확인_시연-A.pdf",
+      "onlyMetadata": true
+    },
+    {
+      "id": "sample-resident",
+      "fileName": "인사확인_시연.pdf",
+      "onlyMetadata": true
+    },
+    {
+      "id": "sample-id",
+      "fileName": "신분확인_시연.png",
+      "onlyMetadata": true
+    }
+  ],
+  "mockSystems": [
+    "합격자 인계",
+    "이메일/알림톡/SMS",
+    "모의 서류 점검",
+    "직원 LMS",
+    "업무 가이드",
+    "사원증 발급"
+  ],
+  "auditEvents": []
+}
