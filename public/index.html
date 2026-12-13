@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ENSAPIA 출시 점검 에이전트</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>ENSAPIA 출시 점검 에이전트</h1>
+      <p class="sub">디지털 월드 출시 전 이상 현상 보고를 분석해 운영자 검토를 돕습니다. 화면의 데이터는 모두 가상입니다.</p>
+    </div>
+    <div class="top-actions">
+      <span id="mode" class="badge"></span>
+      <button id="reset" class="ghost" type="button">데모 초기화</button>
+    </div>
+  </header>
+  <div id="error" class="error" role="alert" hidden></div>
+  <main class="cols">
+    <section class="pane" aria-labelledby="h-reporter">
+      <h2 id="h-reporter"><span class="role">역할 1</span> 보고자</h2>
+      <div id="reporter"></div>
+    </section>
+    <section class="pane" aria-labelledby="h-operator">
+      <h2 id="h-operator"><span class="role">역할 2</span> 운영자</h2>
+      <div id="operator"></div>
+    </section>
+  </main>
+  <details class="guide">
+    <summary id="guide-title"></summary>
+    <dl id="guide"></dl>
+  </details>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
