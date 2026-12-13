@@ -1,0 +1,12 @@
+{
+  "name": "ensapia-release-review",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ENSAPIA 출시 점검 에이전트 - 출시 전 이상 현상 보고를 분석하고 운영자 검토를 돕는 MVP",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}
