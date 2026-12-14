@@ -601,7 +601,7 @@ export function buildAuditoriumSessions(
       transcript: [
         `“안녕하세요, ${companyName} 신규 입사자 여러분! 오늘 가상 교육장 신규 입사자 환영식에 함께해 주셔서 진심으로 반갑습니다.”`,
         `“${config.companyIntro}”`,
-        `“오늘 오전 약 3시간 공통 온보딩에서는 근로·연봉계약서 작성과 함께 회사의 미션과 비전, 핵심가치, 일하는 방식을 살펴본 뒤 오후 현업 부서 배치로 여정을 이어가게 됩니다.”`,
+        `“오늘 신규입사자 OT에서는 회사의 히스토리와 서비스, 조직 문화와 평가·복지 제도를 살펴보고 근로·연봉계약서를 작성합니다. 점심 뒤 협업 도구 OT와 오피스 투어를 마치면 현업 부서 배치로 여정을 이어가게 됩니다.”`,
       ],
       guideMessage:
         "자리에 도착했어요. 이제 앞쪽 대형 스크린에서 환영 영상과 메시지를 확인할 수 있어요.",
@@ -692,7 +692,7 @@ export function buildAuditoriumSessions(
       format: "slides",
       headline: `${firstName}님을 기다리는 팀 동료와 다음 여정`,
       leadCopy:
-        "오전 약 3시간 공통 온보딩을 마치면 오후 현업 부서에 배치되어 소속팀 동료들과 실무 온보딩 활동을 이어가게 됩니다.",
+        "신규입사자 OT와 오피스 투어를 마치면 오후 현업 부서에 배치되어 소속팀 동료들과 실무 온보딩 활동을 이어가게 됩니다.",
       bullets: [
         `${lead ? `${lead.name} ${lead.relation} (${lead.firstDayPlace})` : "팀 리더"}: 팀 목표와 첫 달 역할 정렬`,
         `${mentor ? `${mentor.name} ${mentor.relation} (${mentor.firstDayPlace})` : "담당 선임"}: 사내 정보보안·문서 공유 기준 안내`,

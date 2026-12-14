@@ -1084,7 +1084,7 @@ export function EmployeePreboardingView() {
                     <div>
                       <strong>첫 출근 당일 1층 로비 현장 수령</strong>
                       <span>
-                        도착 시 유하린 매니저가 출입증과 함께 바로 전달해
+                        로비에서 맞이하는 유하린 매니저가 OT 장소에서 바로 전달해
                         드려요.
                       </span>
                     </div>

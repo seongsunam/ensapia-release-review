@@ -32,7 +32,7 @@ export function StudioOnboardingLesson({ auditoriumPath }: { auditoriumPath: str
         <Link to={auditoriumPath}>← 대강의장으로 돌아가기</Link>
         <p className="studio-lesson-eyebrow">ENSAPIA 온보딩 · 대강의장</p>
         <h1>신입 온보딩 브리핑</h1>
-        <p>오전 약 3시간 공통 온보딩부터 오후 현업 배치, 첫 달 업무 인계까지 흐름을 살펴보고 실무 상황 대응을 연습해 보세요.</p>
+        <p>첫날 신규입사자 OT와 오피스 투어부터 오후 현업 배치, 첫 달 업무 인계까지 흐름을 살펴보고 실무 상황 대응을 연습해 보세요.</p>
       </header>
       <div className="studio-lesson-screen">
         <section aria-label="온보딩 교육 영상">

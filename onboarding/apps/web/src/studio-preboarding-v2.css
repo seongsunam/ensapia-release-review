@@ -2805,3 +2805,24 @@
     flex-direction: column;
   }
 }
+
+.apb-office-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+.apb-office-photos figure {
+  margin: 0;
+}
+.apb-office-photos img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.apb-office-photos figcaption {
+  margin-top: 6px;
+  font-size: 0.82rem;
+  color: var(--ens-muted, #5b6472);
+}
