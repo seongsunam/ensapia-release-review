@@ -3400,7 +3400,7 @@ describe("입사 전 관계 형성: teams, profiles, board, messages, permission
 });
 
 describe("ENS-P0-P1 ENSAPIA P0 & P1 improvements", () => {
-  it("P0-01 & P0-02: first-day schedule and arrival copy cover employment/salary contracts and 3h morning common onboarding before afternoon placement", async () => {
+  it("P0-01 & P0-02: first-day schedule and arrival copy cover employment/salary contracts and the new-hire OT (09:30-12:20) before afternoon placement", async () => {
     const state = seedMod.createInitialDemoState();
     const cfg = state.preboardingConfig;
     const contentMod = await import("../src/demo/ensapia-content.ts");
@@ -3423,7 +3423,11 @@ describe("ENS-P0-P1 ENSAPIA P0 & P1 improvements", () => {
 
     const jimin = state.hires.find((h) => h.id === "hire-jimin");
     const act1 = jimin.assignedActivities.find((a) => a.id === "act-1");
-    assert.equal(act1.durationMinutes, 180);
+    assert.equal(act1.startTime, "09:30");
+    assert.equal(act1.durationMinutes, 170);
+    assert.deepEqual(cfg.firstDaySchedule.map((e) => e.time), ["09:20", "09:30", "10:30", "11:40", "12:10", "12:30", "13:40", "14:30", "15:00"]);
+    assert.match(scheduleText, /오피스 투어/);
+    assert.match(scheduleText, /프로필 사진/);
   });
 
   it("P0-06: summarizeProgress separates required vs optional activities and currentStageLabel reflects required completion", () => {

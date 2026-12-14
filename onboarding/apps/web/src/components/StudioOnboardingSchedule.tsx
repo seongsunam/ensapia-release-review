@@ -34,9 +34,9 @@ function groupDayOneEvents(events: ScheduleItem[]): ScheduleGroup[] {
     const hour = Number(ev.time.split(":")[0] ?? 9);
     const min = Number(ev.time.split(":")[1] ?? 0);
     const totalMin = hour * 60 + min;
-    if (totalMin < 12 * 60) {
+    if (totalMin < 12 * 60 + 30) {
       morning.push(ev);
-    } else if (totalMin < 13 * 60 + 30) {
+    } else if (totalMin < 13 * 60 + 40) {
       lunch.push(ev);
     } else {
       afternoon.push(ev);
@@ -47,9 +47,9 @@ function groupDayOneEvents(events: ScheduleItem[]): ScheduleGroup[] {
   if (morning.length > 0) {
     groups.push({
       id: "morning",
-      badge: "오전 · 약 3시간",
-      title: "공통 온보딩 (근로·연봉계약서 작성 포함)",
-      timeRange: "09:00 ~ 12:00",
+      badge: "오전",
+      title: "신규입사자 OT (근로·연봉계약서 안내 · 프로필 촬영 포함)",
+      timeRange: "09:20 ~ 12:20",
       tone: "morning",
       items: morning,
     });
@@ -58,8 +58,8 @@ function groupDayOneEvents(events: ScheduleItem[]): ScheduleGroup[] {
     groups.push({
       id: "lunch",
       badge: "점심",
-      title: "점심 식사 및 동료 교류",
-      timeRange: "12:00 ~ 13:30",
+      title: "소속 팀과 함께하는 첫 점심",
+      timeRange: "12:30 ~ 13:30",
       tone: "lunch",
       items: lunch,
     });
@@ -68,8 +68,8 @@ function groupDayOneEvents(events: ScheduleItem[]): ScheduleGroup[] {
     groups.push({
       id: "afternoon",
       badge: "오후",
-      title: "현업 부서 배치 및 소속팀 적응",
-      timeRange: "13:30 ~ 17:00",
+      title: "협업 도구 OT · 오피스 투어 후 소속 팀 합류",
+      timeRange: "13:40 ~ 15:00 이후",
       tone: "afternoon",
       items: afternoon,
     });
@@ -129,7 +129,7 @@ export function StudioOnboardingSchedule({
           <div>
             <h2 id="gc-onboarding-plan-title">첫 출근 예정 일정</h2>
             <p>
-              오전 약 3시간 공통 온보딩(근로·연봉계약서 작성 포함) 후 오후 현업 부서 배치로 이어지는 첫날 및 초기 적응 흐름입니다.
+              신규입사자 OT(근로·연봉계약서 안내 포함)와 오피스 투어를 마친 뒤 오후 현업 부서 배치로 이어지는 첫날 및 초기 적응 흐름입니다. 프로그램 순서와 진행 시간은 사정에 따라 바뀔 수 있습니다.
             </p>
           </div>
           <span className="pill pill-neutral">예정 일정</span>
@@ -207,6 +207,32 @@ export function StudioOnboardingSchedule({
                             </ul>
                           </div>
                         ))}
+                        <div className="apb-office-photos">
+                          <figure>
+                            <img src="/onboarding/brand/site/ensapia-ot-session.webp" alt="회의실에서 노트북을 앞에 두고 이야기를 듣는 신규 입사자" loading="lazy" />
+                            <figcaption>신규입사자 OT</figcaption>
+                          </figure>
+                          <figure>
+                            <img src="/onboarding/brand/site/ensapia-contract-session.webp" alt="회의실 모니터 앞에서 담당자와 마주 앉아 안내를 듣는 모습" loading="lazy" />
+                            <figcaption>근로계약·근무 제도 안내</figcaption>
+                          </figure>
+                          <figure>
+                            <img src="/onboarding/brand/site/ensapia-profile-shoot.webp" alt="잔디밭에 엎드려 사진을 찍어 주는 담당자" loading="lazy" />
+                            <figcaption>프로필 사진 촬영</figcaption>
+                          </figure>
+                          <figure>
+                            <img src="/onboarding/brand/site/ensapia-tool-session.webp" alt="화이트보드에 메모를 붙이며 설명하는 모습" loading="lazy" />
+                            <figcaption>협업 시스템·업무 도구 OT</figcaption>
+                          </figure>
+                          <figure>
+                            <img src="/onboarding/brand/site/ensapia-office-tour.webp" alt="칸막이 책상에서 일하는 동료들이 보이는 업무 공간" loading="lazy" />
+                            <figcaption>오피스 투어 · 층마다 다른 업무 공간</figcaption>
+                          </figure>
+                          <figure>
+                            <img src="/onboarding/brand/site/ensapia-office-floor.webp" alt="나무 천장 아래 흰 책상이 줄지어 놓인 업무 공간" loading="lazy" />
+                            <figcaption>오피스 투어에서 둘러볼 업무 공간</figcaption>
+                          </figure>
+                        </div>
                       </div>
                     ) : (
                       <ul className="apb-schedule-rows">

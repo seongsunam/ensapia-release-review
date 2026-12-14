@@ -241,9 +241,9 @@ export const ENSAPIA_HQ_ARRIVAL = {
   placeName: "ENSAPIA 서울 오피스",
   address: "서울 강남구 학동로9길 19 · 1층 웰컴 로비",
   buildingName: "ENSAPIA 서울 논현동 사옥",
-  transitGuide: "1층 웰컴 로비에서 본인 확인 후 교육 장소로 이동해요.",
+  transitGuide: "1층 안쪽 로비 소파에서 기다리면 인사팀 담당자가 맞이해 신규입사자 OT 장소로 안내해요.",
   mapUrl: "https://naver.me/5Q3gwy55",
-  firstDayFlowSummary: "웰컴 로비에서 시작해 공통교육을 확인한 뒤 소속팀을 만나고 첫 보고서를 연습합니다.",
+  firstDayFlowSummary: "1층 웰컴 로비 소파에서 인사팀을 만나 신규입사자 OT(공통교육)와 오피스 투어를 마친 뒤 소속팀에 합류하고 첫 보고서를 연습합니다.",
   studioMapUrl: "/onboarding/employee/space",
   prepItems: [
     { title: "입사 안내 확인", tag: "안내", description: "제안과 시작 일정을 읽어 봅니다." },

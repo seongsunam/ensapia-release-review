@@ -78,7 +78,7 @@ export function StudioDocumentSubmission({
     const onsiteInstruction =
       doc.submissionTarget ||
       policy?.onsiteInstruction ||
-      "첫 출근 당일 오전 공통 온보딩(09:00~12:00) 시작 전 인사팀 접수처에 지참해 제출해 주세요.";
+      "첫 출근 당일 신규입사자 OT(09:30) 시작 전 인사팀 담당자에게 지참해 제출해 주세요.";
     const externalUrl =
       doc.submissionTarget ||
       policy?.externalLinkUrl ||
